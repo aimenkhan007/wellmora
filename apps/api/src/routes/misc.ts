@@ -54,7 +54,7 @@ export function messagesRouter() {
 export function cliniciansRouter() {
   const r = Router();
   r.get('/', authenticate, async (_req, res) => {
-    const rows = await prisma().clinician.findMany({ orderBy: { name: 'asc' } });
+    const rows = await prisma().clinician.findMany({ orderBy: { createdAt: 'asc' } });
     res.json({ clinicians: rows.map(clinicianDTO) });
   });
   return r;
@@ -67,7 +67,7 @@ export function publicRouter() {
   r.get('/clinicians', async (_req, res) => {
     const cached = await kv().get('public:clinicians');
     if (cached) return res.type('json').send(cached);
-    const rows = await prisma().clinician.findMany({ orderBy: { name: 'asc' } });
+    const rows = await prisma().clinician.findMany({ orderBy: { createdAt: 'asc' } });
     const out: PublicClinicianDTO[] = [];
     for (const c of rows) {
       const next = await nextOpening(c.id);

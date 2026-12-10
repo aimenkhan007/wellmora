@@ -59,7 +59,7 @@ export async function buildDashboard(now = new Date()): Promise<DashboardTodayDT
     .map((a) => {
       const mins = Math.round((a.startsAt.getTime() - now.getTime()) / MIN);
       let label = mins > 0 ? `Starts in ${mins} min` : `Late ${-mins} min`;
-      if (mins > 90) label = formatTime(a.startsAt);
+      if (mins > 90) label = `Starts in ${Math.round(mins / 60)} h`;
       if (a.status === 'in_consult') label = 'In call';
       else if (a.patientJoinedAt) label = 'In waiting room';
       return { ...appointmentDTO(a), label };

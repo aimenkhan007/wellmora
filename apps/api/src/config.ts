@@ -15,7 +15,7 @@ const Env = z.object({
   JWT_REFRESH_SECRET: z.string().min(16),
   ACCESS_TOKEN_TTL_SEC: z.coerce.number().default(15 * 60),
   REFRESH_TOKEN_DAYS: z.coerce.number().default(7),
-  CORS_ORIGINS: z.string().default('http://localhost:3000,http://localhost:8081,http://localhost:4321'),
+  CORS_ORIGINS: z.string().default('http://localhost:3001,http://localhost:8081,http://localhost:4321'),
   COOKIE_SECURE: bool,
   LOGIN_RATE_LIMIT: z.coerce.number().default(20),
   /** Demo mode relaxes the video join window to the whole clinic day so the demo works at any hour. */

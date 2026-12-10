@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+/* Wellmora tokens: teal #0F766E, deep teal #0B3B38, mint #5EEAD4, DM Sans. Text colours meet 4.5:1 on white and canvas. */
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #0f766e;
+  --color-brand-dark: #0d5f58;
+  --color-deep: #0b3b38;
+  --color-deep-2: #134e48;
+  --color-mint: #5eead4;
+  --color-mint-soft: #ccfbf1;
+  --color-mint-wash: #e6faf6;
+  --color-ink: #0e1f1d;
+  --color-muted: #566664;
+  --color-line: #e1eae8;
+  --color-canvas: #f3f7f6;
+  --color-amber-soft: #fdf0c8;
+  --color-amber-ink: #8a4b06;
+  --color-blue-soft: #dbe7fe;
+  --color-blue-ink: #1d4ed8;
+  --color-blue-line: #2563eb;
+  --color-danger: #c81e1e;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-mint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

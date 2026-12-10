@@ -29,7 +29,7 @@ pnpm install
 pnpm dev:db            # local Postgres without Docker (or: docker compose up db redis)
 pnpm --filter @wellmora/api db:migrate && pnpm --filter @wellmora/api seed
 pnpm dev:api           # :4000
-pnpm dev:staff         # :3000
+pnpm dev:staff         # :3001
 pnpm dev:patient       # Expo web preview :8081
 pnpm dev:site          # :4321
 pnpm lint && pnpm typecheck && pnpm test
