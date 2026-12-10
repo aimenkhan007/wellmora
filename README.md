@@ -87,12 +87,13 @@ embedded PostgreSQL, so they run without Docker.
 ## Deploying on free tiers
 
 Nothing here needs a paid plan. Secrets go in each host's settings, never in git.
+The full step-by-step guide, with every setting, is in [docs/DEPLOY.md](docs/DEPLOY.md); this is the short version.
 
 1. **Database: Neon.** Create a free project and copy the connection string.
 2. **Redis: Upstash (optional).** Create a free database and copy the `rediss://` URL. BullMQ polls Redis and
    can use up the free command quota; leave `REDIS_URL` unset to use the in-memory queue instead.
 3. **API: Render.** New → Blueprint, pick this repo (`render.yaml`). Set `DATABASE_URL`, `REDIS_URL` (optional),
-   `CORS_ORIGINS` (your Vercel and Pages URLs) and TURN credentials if you have them. JWT secrets are generated.
+   `CORS_ORIGINS` (your Vercel and Pages URLs), `PUBLIC_WS_URL` (`wss://<your-api>.onrender.com/ws/signal`) and TURN credentials if you have them. JWT secrets are generated.
    Migrations run on start and an empty database is seeded with the fictional clinic.
    Copy the service's deploy hook into the GitHub secret `RENDER_DEPLOY_HOOK_URL`.
 4. **Staff app: Vercel.** Import the repo, root directory `apps/staff`, env `API_URL=https://<your-api>.onrender.com`.

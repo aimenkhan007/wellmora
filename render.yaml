@@ -6,6 +6,7 @@ services:
     name: wellmora-api
     runtime: docker
     plan: free
+    region: virginia # same area as a Neon us-east-1 database
     dockerfilePath: infra/api.Dockerfile
     dockerContext: .
     healthCheckPath: /health
@@ -25,6 +26,8 @@ services:
         value: 'true'
       - key: CORS_ORIGINS
         sync: false # e.g. https://wellmora-staff.vercel.app,https://wellmora.pages.dev
+      - key: PUBLIC_WS_URL
+        sync: false # wss://<your-api>.onrender.com/ws/signal  (Vercel cannot proxy WebSockets, so set it explicitly)
       - key: DEMO_MODE
         value: 'true'
       - key: DEMO_NIGHTLY_RESET
