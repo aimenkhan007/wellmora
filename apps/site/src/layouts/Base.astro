@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import { CLINIC_NAME, DEMO_LABEL } from '@wellmora/shared';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og.png', site).href;
+
+// Structured data, clearly marked as a fictional demo organisation.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalOrganization',
+  name: `Wellmora (${CLINIC_NAME})`,
+  description: `${DEMO_LABEL}. A portfolio demo of a clinic platform; not a real medical service.`,
+  url: site.href,
+  logo: new URL('/favicon.svg', site).href,
+  medicalSpecialty: ['PrimaryCare', 'Cardiovascular', 'Pediatric', 'Dermatology'],
+  isAccessibleForFree: true,
+  disambiguatingDescription: 'Fictional brand. All clinicians, patients and data are invented.',
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0F766E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Wellmora, demo clinic, fictional brand" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+    <slot />
+  </body>
+</html>

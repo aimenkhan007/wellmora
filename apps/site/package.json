@@ -1,0 +1,32 @@
+{
+  "name": "@wellmora/site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "lint": "eslint src",
+    "typecheck": "astro check",
+    "test": "echo \"site is covered by Playwright e2e (pnpm test:e2e)\""
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@wellmora/shared": "workspace:*",
+    "astro": "^7.5.0",
+    "cookie": "^2.0.2",
+    "preact": "^10.27.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@eslint/js": "^9.28.0",
+    "@tailwindcss/vite": "^4.1.10",
+    "eslint": "^9.28.0",
+    "tailwindcss": "^4.1.10",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.34.0"
+  }
+}

@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-teal: #0f766e;
+  --color-deep: #0b3b38;
+  --color-mint: #5eead4;
+  --color-mint-soft: #ccfbf1;
+  --color-ink: #102a27;
+  --color-muted: #4f625f;
+  --color-line: #dce8e5;
+  --color-wash: #f3f8f7;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

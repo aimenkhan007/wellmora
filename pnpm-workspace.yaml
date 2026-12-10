@@ -19,3 +19,11 @@ allowBuilds:
   "@embedded-postgres/linux-x64": true
   msgpackr-extract: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - "@astrojs/internal-helpers@0.14.0"
+  - "@astrojs/markdown-satteri@0.5.0"
+  - "@astrojs/preact-renderer@0.1.5"
+  - "@astrojs/preact@6.1.7"
+  - "@astrojs/runtime@0.1.4"
+  - "@astrojs/vite-plugin-astro@0.1.5"
+  - astro@7.5.0

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { DEMO_LABEL } from '@wellmora/shared';
+---
+<Base title="Page not found · Wellmora (demo)" description="This page does not exist.">
+  <main id="main" class="mx-auto max-w-xl px-5 py-32 text-center">
+    <h1 class="text-4xl font-bold">Page not found</h1>
+    <p class="mt-4 text-muted">That page does not exist. <a class="font-semibold text-teal underline" href="/">Back to Wellmora</a>.</p>
+    <p class="mt-10 text-sm text-muted">{DEMO_LABEL}</p>
+  </main>
+</Base>
