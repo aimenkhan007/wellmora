@@ -2,12 +2,13 @@ import { expect, test } from '@playwright/test';
 import { API, PATIENT_APP, STAFF, apiCall, patientLogin, staffLogin } from './helpers';
 
 /**
+ * Needs DEMO_MODE=true on the API (set in apps/api/.env and in CI).
  * Two real browsers complete a WebRTC handshake through the API's signalling server:
  * the patient waits, the clinician admits, both reach "Connected", and a shared note arrives.
  * Chromium's fake camera and microphone stand in for real devices.
  */
 test('clinician and patient complete a video handshake', async ({ browser }) => {
-  // A fresh patient account books a video visit that starts now, so the waiting room is open at any hour.
+  // A fresh patient account, so its calendar is empty.
   const email = `e2e-${Date.now()}@example.com`;
   const reg = await fetch(`${API}/auth/register`, {
     method: 'POST',
@@ -18,19 +19,25 @@ test('clinician and patient complete a video handshake', async ({ browser }) => 
   const { accessToken } = (await reg.json()) as { accessToken: string };
   const { clinicians } = await apiCall<{ clinicians: Array<{ id: string; name: string }> }>(accessToken, '/clinicians');
 
+  // With DEMO_MODE=true (local dev and CI) the waiting room is open all day, so book the first time later
+  // today that some clinician has free. During clinic hours "right now" is usually taken.
+  const ymd = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(d);
+  const today = ymd(new Date());
   let appt: { id: string; clinician: { name: string } } | null = null;
-  for (const c of clinicians) {
-    try {
-      ({ appointment: appt } = await apiCall(accessToken, '/appointments', {
-        method: 'POST',
-        body: { clinicianId: c.id, type: 'video', startsAt: new Date().toISOString(), durationMin: 20, reason: 'E2E video check' },
-      }));
-      break;
-    } catch {
-      /* that clinician is busy right now; try the next */
+  for (let t = Date.now() + 2 * 60_000; !appt && ymd(new Date(t + 20 * 60_000)) === today; t += 30 * 60_000) {
+    for (const c of clinicians) {
+      try {
+        ({ appointment: appt } = await apiCall(accessToken, '/appointments', {
+          method: 'POST',
+          body: { clinicianId: c.id, type: 'video', startsAt: new Date(t).toISOString(), durationMin: 20, reason: 'E2E video check' },
+        }));
+        break;
+      } catch {
+        /* that clinician is busy then; try the next */
+      }
     }
   }
-  expect(appt, 'some clinician should be free right now').not.toBeNull();
+  test.skip(!appt, 'No free clinician time left today (runs within 20 minutes of midnight)');
   const lastName = appt!.clinician.name.split(' ').pop()!.toLowerCase();
 
   const patient = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();

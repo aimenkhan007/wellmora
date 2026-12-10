@@ -208,7 +208,8 @@ function Block({ a, selected, onSelect }: { a: AppointmentDTO; selected: boolean
         'absolute left-2 right-2 overflow-hidden rounded-xl border-l-4 px-3 text-left transition-shadow',
         video ? 'border-l-brand bg-mint-soft' : 'border-l-blue-line bg-blue-soft',
         selected && 'ring-[3px] ring-ink',
-        faded && 'opacity-60',
+        // Past visits look muted without losing text contrast (opacity would fail WCAG AA).
+        faded && 'grayscale',
         a.status === 'no_show' && 'line-through',
       )}
       style={{ top: top + 4, height }}
