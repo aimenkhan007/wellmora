@@ -20,3 +20,4 @@ apps/patient/ios/
 .DS_Store
 .vercel
 .wrangler
+*.tsbuildinfo

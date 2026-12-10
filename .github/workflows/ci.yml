@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, type check, unit and API tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: wellmora
+          POSTGRES_PASSWORD: wellmora
+          POSTGRES_DB: wellmora_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U wellmora" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://wellmora:wellmora@localhost:5432/wellmora_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @wellmora/api db:generate
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Build staff app and website
+        run: |
+          pnpm --filter @wellmora/staff build
+          pnpm --filter @wellmora/site build
+
+  e2e:
+    name: Playwright end-to-end
+    runs-on: ubuntu-latest
+    needs: check
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: wellmora
+          POSTGRES_PASSWORD: wellmora
+          POSTGRES_DB: wellmora
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U wellmora" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://wellmora:wellmora@localhost:5432/wellmora
+      JWT_ACCESS_SECRET: ci-only-access-secret-not-used-anywhere
+      JWT_REFRESH_SECRET: ci-only-refresh-secret-not-used-anywhere
+      DEMO_MODE: 'true'
+      E2E_START_SERVERS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @wellmora/api db:generate && pnpm --filter @wellmora/api db:migrate
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+
+  deploy:
+    name: Deploy API (Render)
+    runs-on: ubuntu-latest
+    needs: [check, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      # The staff app (Vercel) and website (Cloudflare Pages) deploy from main through their own Git integrations.
+      - name: Trigger Render deploy hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then echo "RENDER_DEPLOY_HOOK_URL not set; skipping"; exit 0; fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"

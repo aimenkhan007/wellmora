@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/dist
+**/.expo
+**/.astro
+**/.env
+**/.env.*
+!**/.env.example
+apps/api/.pgdata*
+apps/patient/android
+apps/patient/ios
+e2e/test-results
+e2e/playwright-report
+.git
