@@ -204,7 +204,6 @@ function Block({ a, selected, onSelect }: { a: AppointmentDTO; selected: boolean
     <button
       onClick={onSelect}
       aria-pressed={selected}
-      aria-label={`${a.patient.name}, ${formatTime(a.startsAt)}, ${video ? 'video' : 'in-person'}, ${a.status.replace('_', ' ')}`}
       className={cn(
         'absolute left-2 right-2 overflow-hidden rounded-xl border-l-4 px-3 text-left transition-shadow',
         video ? 'border-l-brand bg-mint-soft' : 'border-l-blue-line bg-blue-soft',
@@ -219,6 +218,8 @@ function Block({ a, selected, onSelect }: { a: AppointmentDTO; selected: boolean
         <span className="truncate text-[14px] text-[#2d3b39]">
           {formatTime(a.startsAt)} · {video ? 'video' : 'in-person'}
         </span>
+        {/* Status for screen readers; the accessible name keeps the visible text first. */}
+        <span className="sr-only">, {a.status.replace('_', ' ')}</span>
       </span>
     </button>
   );

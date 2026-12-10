@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "description": "Wellmora: fictional clinic platform demo (staff web app, patient app, website, API). Demo clinic, fictional brand.",
   "packageManager": "pnpm@12.28.0",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev:db": "pnpm --filter @wellmora/api db:local",
     "dev:api": "pnpm --filter @wellmora/api dev",
@@ -20,6 +22,7 @@
     "reset-demo": "pnpm --filter @wellmora/api reset-demo"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.28.0",
     "@playwright/test": "^1.53.0",
     "eslint": "^9.28.0",

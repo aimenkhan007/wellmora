@@ -146,7 +146,7 @@ export default function Records() {
             <Pressable
               key={t.id}
               accessibilityRole="tab"
-              accessibilityState={{ selected: tab === t.id }}
+              aria-selected={tab === t.id}
               onPress={() => setTab(t.id)}
               style={{ flex: 1, paddingVertical: 10, borderRadius: radius.sm, backgroundColor: tab === t.id ? '#fff' : 'transparent', alignItems: 'center' }}
             >

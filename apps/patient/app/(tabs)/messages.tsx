@@ -57,7 +57,7 @@ export default function Messages() {
                 </Text>
               ) : null}
               <Text style={{ color: m.fromPatient ? '#fff' : colors.ink, lineHeight: 21 }}>{m.body}</Text>
-              <Text style={{ color: m.fromPatient ? 'rgba(255,255,255,0.7)' : colors.faint, fontSize: 12 }}>
+              <Text style={{ color: m.fromPatient ? colors.mintSoft : colors.faint, fontSize: 12 }}>
                 {formatDayShort(m.createdAt)} · {formatTime(m.createdAt)}
               </Text>
             </View>

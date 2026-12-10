@@ -188,7 +188,6 @@ function VideoVisits({ data, loading }: { data?: DashboardTodayDTO; loading: boo
                   <button
                     onClick={() => router.push(`/telehealth/${v.id}`)}
                     className="flex w-full items-center gap-4 rounded-xl bg-canvas px-4 py-3.5 text-left hover:bg-mint-wash"
-                    aria-label={`Open video visit with ${v.patient.name}`}
                   >
                     {content}
                   </button>

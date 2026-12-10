@@ -30,7 +30,6 @@ function RoundButton({ icon, label, on = true, onPress }: { icon: keyof typeof I
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ selected: on }}
       onPress={onPress}
       style={({ pressed }) => ({
         width: 56,

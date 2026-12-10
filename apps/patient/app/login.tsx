@@ -87,7 +87,7 @@ export default function Login() {
               <Pressable
                 key={m}
                 accessibilityRole="tab"
-                accessibilityState={{ selected: mode === m }}
+                aria-selected={mode === m}
                 onPress={() => setMode(m)}
                 style={{ flex: 1, paddingVertical: 10, borderRadius: radius.sm, backgroundColor: mode === m ? '#fff' : 'transparent', alignItems: 'center' }}
               >

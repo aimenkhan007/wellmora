@@ -43,7 +43,7 @@ function ClinicianRow({ c, selected, onPress }: { c: PublicClinicianDTO; selecte
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: selected }}
+      aria-checked={selected}
       accessibilityLabel={`${c.name}, ${c.specialty}, ${openingLabel(c.nextVideoOpening)}`}
       onPress={onPress}
       style={{
@@ -155,7 +155,7 @@ export default function Book() {
               <Pressable
                 key={t}
                 accessibilityRole="tab"
-                accessibilityState={{ selected: type === t }}
+                aria-selected={type === t}
                 onPress={() => setType(t)}
                 style={{ flex: 1, paddingVertical: 12, borderRadius: radius.sm, backgroundColor: type === t ? '#fff' : 'transparent', alignItems: 'center' }}
               >
@@ -181,15 +181,15 @@ export default function Book() {
         <SectionLabel>
           Pick a time · {formatDayShort(clinicDateTime(date, 12))}
         </SectionLabel>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel="Choose a day">
           {days.map((d) => {
             const on = d === date;
             const noon = clinicDateTime(d, 12);
             return (
               <Pressable
                 key={d}
-                accessibilityRole="button"
-                accessibilityState={{ selected: on }}
+                accessibilityRole="radio"
+                aria-checked={on}
                 accessibilityLabel={formatDayShort(noon)}
                 onPress={() => setDate(d)}
                 style={{
@@ -223,7 +223,7 @@ export default function Book() {
               <Pressable
                 key={s.startsAt}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: on }}
+                aria-checked={on}
                 onPress={() => setSlot(s.startsAt)}
                 testID={`slot-${formatTime(s.startsAt)}`}
                 style={{

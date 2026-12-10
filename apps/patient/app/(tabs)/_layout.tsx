@@ -12,7 +12,7 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.teal,
-        tabBarInactiveTintColor: '#5B6E6B',
+        tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontFamily: font.semibold, fontSize: 12 },
         tabBarStyle: { backgroundColor: '#fff', borderTopColor: colors.border, minHeight: 64 },
         tabBarItemStyle: { paddingVertical: 4 },

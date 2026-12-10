@@ -102,7 +102,7 @@ function Medications() {
           <Pressable
             key={`${m.prescriptionId}-${m.slot}`}
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: done }}
+            aria-checked={done}
             accessibilityLabel={`${m.drug} ${m.dose}, ${SLOT_LABEL[m.slot] ?? m.slot}`}
             onPress={() => toggle.mutate({ prescriptionId: m.prescriptionId, slot: m.slot, taken: !done })}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}
@@ -114,7 +114,7 @@ function Medications() {
                 borderRadius: 14,
                 backgroundColor: done ? colors.teal : 'transparent',
                 borderWidth: done ? 0 : 2,
-                borderColor: '#A9BDB9',
+                borderColor: colors.faint,
               }}
             />
             <View style={{ flex: 1 }}>
@@ -148,9 +148,7 @@ export default function Home() {
               Hi, {firstName}
             </Text>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Sign out" onPress={signOut}>
-            <Avatar initials={initialsOf(user?.name ?? '')} size={48} />
-          </Pressable>
+          <Avatar initials={initialsOf(user?.name ?? '')} size={48} />
         </View>
 
         {appts.isLoading ? (
@@ -178,6 +176,7 @@ export default function Home() {
         </View>
 
         <Medications />
+        <Button title="Sign out" variant="ghost" onPress={signOut} />
         <DemoBanner />
       </ScrollView>
     </SafeAreaView>

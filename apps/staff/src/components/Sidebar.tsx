@@ -39,7 +39,7 @@ export function Sidebar() {
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
-    <aside className="on-dark sticky top-0 flex h-screen w-[272px] shrink-0 flex-col bg-deep px-5 py-7 text-white">
+    <aside className="on-dark sticky top-0 flex h-screen w-[272px] shrink-0 flex-col overflow-y-auto bg-deep px-5 py-7 text-white">
       <Link href="/" className="mb-8 px-2" aria-label="Wellmora, go to Today">
         <Logo />
       </Link>

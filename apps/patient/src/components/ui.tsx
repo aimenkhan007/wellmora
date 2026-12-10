@@ -20,8 +20,7 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 export function Avatar({ initials, size = 44, bg = colors.teal, fg = '#fff' }: { initials: string; size?: number; bg?: string; fg?: string }) {
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}
     >
       <Text weight="bold" style={{ color: fg, fontSize: size * 0.36 }}>
@@ -54,7 +53,8 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!disabled || !!loading, busy: !!loading }}
+      aria-disabled={!!disabled || !!loading}
+      aria-busy={!!loading}
       disabled={disabled || loading}
       {...p}
       style={({ pressed }) => [
