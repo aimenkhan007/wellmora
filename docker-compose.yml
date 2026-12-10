@@ -1,0 +1,45 @@
+# Local stack: PostgreSQL 16, Redis 7 and the API.
+#   docker compose up db redis        # just the databases (run the apps with pnpm)
+#   docker compose --profile full up --build   # databases + API on :4000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wellmora
+      POSTGRES_PASSWORD: wellmora
+      POSTGRES_DB: wellmora
+    ports: ['5432:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U wellmora']
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ['6379:6379']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://wellmora:wellmora@db:5432/wellmora
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: local-only-access-secret-change-me
+      JWT_REFRESH_SECRET: local-only-refresh-secret-change-me
+      CORS_ORIGINS: http://localhost:3000,http://localhost:8081,http://localhost:4321
+      DEMO_MODE: 'true'
+      PORT: '4000'
+    ports: ['4000:4000']
+    profiles: ['full']
+
+volumes:
+  pgdata:

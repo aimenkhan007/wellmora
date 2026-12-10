@@ -1,0 +1,21 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Expo/React Native resolve modules more reliably from a hoisted node_modules.
+nodeLinker: hoisted
+autoInstallPeers: true
+
+allowBuilds:
+  "@prisma/client": true
+  "@prisma/engines": true
+  prisma: true
+  esbuild: true
+  bcrypt: true
+  sharp: true
+  "@tailwindcss/oxide": true
+  "@embedded-postgres/darwin-arm64": true
+  "@embedded-postgres/darwin-x64": true
+  "@embedded-postgres/linux-x64": true
+  msgpackr-extract: true
+  unrs-resolver: true

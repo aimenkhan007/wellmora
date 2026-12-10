@@ -1,0 +1,337 @@
+// Wellmora data model. Demo clinic, fictional brand: every row is invented seed data.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  doctor
+  front_desk
+  patient
+}
+
+enum AppointmentType {
+  in_person
+  video
+}
+
+enum AppointmentStatus {
+  scheduled
+  checked_in
+  in_consult
+  completed
+  no_show
+  cancelled
+}
+
+enum LabFlag {
+  normal
+  high
+  critical
+}
+
+enum RefillStatus {
+  requested
+  approved
+  denied
+}
+
+model Clinic {
+  id           String        @id @default(cuid())
+  name         String
+  campus       String
+  timezone     String        @default("America/New_York")
+  createdAt    DateTime      @default(now())
+  users        User[]
+  clinicians   Clinician[]
+  patients     Patient[]
+  appointments Appointment[]
+}
+
+model User {
+  id            String         @id @default(cuid())
+  clinicId      String
+  clinic        Clinic         @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  email         String         @unique
+  passwordHash  String
+  name          String
+  role          Role
+  createdAt     DateTime       @default(now())
+  clinician     Clinician?
+  patient       Patient?
+  refreshTokens RefreshToken[]
+  auditEvents   AuditEvent[]
+  messages      Message[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Clinician {
+  id              String         @id @default(cuid())
+  clinicId        String
+  clinic          Clinic         @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  userId          String?        @unique
+  user            User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name            String
+  specialty       String
+  bio             String
+  yearsExperience Int
+  createdAt       DateTime       @default(now())
+  appointments    Appointment[]
+  visits          Visit[]
+  prescriptions   Prescription[]
+  primaryFor      Patient[]      @relation("PrimaryClinician")
+  waitlist        WaitlistEntry[]
+}
+
+model Patient {
+  id                 String          @id @default(cuid())
+  clinicId           String
+  clinic             Clinic          @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  userId             String?         @unique
+  user               User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  mrn                String          @unique
+  firstName          String
+  lastName           String
+  dob                DateTime        @db.Date
+  sex                String
+  phone              String?
+  email              String?
+  primaryClinicianId String?
+  primaryClinician   Clinician?      @relation("PrimaryClinician", fields: [primaryClinicianId], references: [id], onDelete: SetNull)
+  pushToken          String?
+  createdAt          DateTime        @default(now())
+  appointments       Appointment[]
+  visits             Visit[]
+  prescriptions      Prescription[]
+  labResults         LabResult[]
+  vitals             Vital[]
+  documents          Document[]
+  messages           Message[]
+  refillRequests     RefillRequest[]
+  doseLogs           DoseLog[]
+  waitlist           WaitlistEntry[]
+
+  @@index([lastName, firstName])
+}
+
+model Appointment {
+  id                String            @id @default(cuid())
+  clinicId          String
+  clinic            Clinic            @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  patientId         String
+  patient           Patient           @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  clinicianId       String
+  clinician         Clinician         @relation(fields: [clinicianId], references: [id], onDelete: Cascade)
+  type              AppointmentType
+  status            AppointmentStatus @default(scheduled)
+  startsAt          DateTime
+  endsAt            DateTime
+  reason            String
+  notes             String?
+  room              String?
+  checkedInAt       DateTime?
+  patientJoinedAt   DateTime?
+  clinicianJoinedAt DateTime?
+  callStartedAt     DateTime?
+  callEndedAt       DateTime?
+  callDurationSec   Int?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  visit             Visit?
+  notifications     NotificationLog[]
+
+  @@index([startsAt])
+  @@index([clinicianId, startsAt])
+  @@index([patientId, startsAt])
+}
+
+model Visit {
+  id            String          @id @default(cuid())
+  appointmentId String?         @unique
+  appointment   Appointment?    @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  patientId     String
+  patient       Patient         @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  clinicianId   String
+  clinician     Clinician       @relation(fields: [clinicianId], references: [id], onDelete: Cascade)
+  date          DateTime
+  title         String
+  type          AppointmentType
+  notes         String
+  signedAt      DateTime?
+  createdAt     DateTime        @default(now())
+
+  @@index([patientId, date])
+}
+
+model Prescription {
+  id               String          @id @default(cuid())
+  patientId        String
+  patient          Patient         @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  clinicianId      String
+  clinician        Clinician       @relation(fields: [clinicianId], references: [id], onDelete: Cascade)
+  drug             String
+  dose             String
+  frequency        String
+  schedule         String[]
+  instructions     String?
+  refillsRemaining Int             @default(0)
+  active           Boolean         @default(true)
+  startDate        DateTime
+  endDate          DateTime?
+  createdAt        DateTime        @default(now())
+  refillRequests   RefillRequest[]
+  doseLogs         DoseLog[]
+
+  @@index([patientId])
+}
+
+model RefillRequest {
+  id             String       @id @default(cuid())
+  prescriptionId String
+  prescription   Prescription @relation(fields: [prescriptionId], references: [id], onDelete: Cascade)
+  patientId      String
+  patient        Patient      @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  status         RefillStatus @default(requested)
+  note           String?
+  decidedAt      DateTime?
+  decidedById    String?
+  createdAt      DateTime     @default(now())
+
+  @@index([status])
+}
+
+model DoseLog {
+  id             String       @id @default(cuid())
+  prescriptionId String
+  prescription   Prescription @relation(fields: [prescriptionId], references: [id], onDelete: Cascade)
+  patientId      String
+  patient        Patient      @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  day            String // YYYY-MM-DD clinic date
+  slot           String
+  takenAt        DateTime     @default(now())
+
+  @@unique([prescriptionId, day, slot])
+}
+
+model LabResult {
+  id             String    @id @default(cuid())
+  patientId      String
+  patient        Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  testName       String
+  value          String
+  unit           String
+  referenceRange String
+  flag           LabFlag
+  collectedAt    DateTime
+  reviewedAt     DateTime?
+  reviewedById   String?
+  createdAt      DateTime  @default(now())
+
+  @@index([patientId, collectedAt])
+  @@index([flag, reviewedAt])
+}
+
+model Vital {
+  id         String   @id @default(cuid())
+  patientId  String
+  patient    Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  recordedAt DateTime
+  systolic   Int?
+  diastolic  Int?
+  heartRate  Int?
+  weightKg   Float?
+  glucose    Int?
+  source     String   @default("clinic")
+
+  @@index([patientId, recordedAt])
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  patientId String
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  title     String
+  kind      String
+  sizeKb    Int
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id           String    @id @default(cuid())
+  patientId    String
+  patient      Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  senderUserId String?
+  sender       User?     @relation(fields: [senderUserId], references: [id], onDelete: SetNull)
+  senderName   String
+  fromPatient  Boolean
+  body         String
+  readAt       DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([patientId, createdAt])
+}
+
+model WaitlistEntry {
+  id          String     @id @default(cuid())
+  patientId   String
+  patient     Patient    @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  clinicianId String?
+  clinician   Clinician? @relation(fields: [clinicianId], references: [id], onDelete: SetNull)
+  note        String
+  createdAt   DateTime   @default(now())
+}
+
+model AuditEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String // read | create | update | delete | search | login ...
+  entity    String // patient | visit | prescription | lab_result | appointment ...
+  entityId  String
+  reason    String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@index([userId])
+}
+
+/// SMS and push notifications. SMS is never sent: the text is written here instead.
+model NotificationLog {
+  id            String       @id @default(cuid())
+  appointmentId String?
+  appointment   Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  patientId     String?
+  channel       String // sms | push
+  to            String
+  body          String
+  status        String // logged | sent | skipped | failed
+  detail        String?
+  createdAt     DateTime     @default(now())
+
+  @@index([createdAt])
+}
+
+model VisitRequest {
+  id        String   @id @default(cuid())
+  email     String
+  createdAt DateTime @default(now())
+}
