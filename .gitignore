@@ -21,3 +21,16 @@ apps/patient/ios/
 .vercel
 .wrangler
 *.tsbuildinfo
+
+# Keys and credentials (never commit; keep them in host settings or EAS secrets)
+*.pem
+*.key
+*.p8
+*.p12
+*.keystore
+*.jks
+*.mobileprovision
+credentials.json
+google-services.json
+GoogleService-Info.plist
+*service-account*.json

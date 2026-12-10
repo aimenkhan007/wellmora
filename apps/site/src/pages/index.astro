@@ -5,9 +5,13 @@ import Doctors from '../components/Doctors.tsx';
 import NextOpening from '../components/NextOpening.tsx';
 import RequestVisit from '../components/RequestVisit.tsx';
 import { API_URL, APP_URL, CLINICIANS, FAQ, SERVICES, STEPS } from '../data/site';
-import { ATTRIBUTION, AUTHOR, CLINIC_NAME, DEMO_LABEL, PRIVACY_LINE } from '@wellmora/shared';
+import { ATTRIBUTION, AUTHOR, CLINIC_NAME, DEMO_LABEL, PRIVACY_LINE, SLOT_MINUTES } from '@wellmora/shared';
 
 const year = new Date().getFullYear();
+// Hero numbers come from the same clinician list as the doctors section (it mirrors the demo seed),
+// so the page never claims more clinicians or specialties than the demo has.
+const clinicianCount = CLINICIANS.length;
+const specialtyCount = new Set(CLINICIANS.map((c) => c.specialty)).size;
 ---
 <Base
   title="Wellmora: video and in-person visits (demo clinic, fictional brand)"
@@ -45,9 +49,9 @@ const year = new Date().getFullYear();
             <a href="#doctors" class="rounded-xl border-2 border-line bg-white px-6 py-3 font-semibold text-ink hover:border-teal">Find a doctor</a>
           </div>
           <dl class="mt-10 flex gap-10">
-            <div><dt class="sr-only">Clinicians</dt><dd class="text-2xl font-bold">24</dd><dd class="text-sm text-muted">clinicians</dd></div>
-            <div><dt class="sr-only">Specialties</dt><dd class="text-2xl font-bold">9</dd><dd class="text-sm text-muted">specialties</dd></div>
-            <div><dt class="sr-only">Video slots</dt><dd class="text-2xl font-bold">Same day</dd><dd class="text-sm text-muted">video slots</dd></div>
+            <div><dt class="sr-only">Clinicians</dt><dd class="text-2xl font-bold">{clinicianCount}</dd><dd class="text-sm text-muted">clinicians</dd></div>
+            <div><dt class="sr-only">Specialties</dt><dd class="text-2xl font-bold">{specialtyCount}</dd><dd class="text-sm text-muted">specialties</dd></div>
+            <div><dt class="sr-only">Visit length</dt><dd class="text-2xl font-bold">{SLOT_MINUTES} min</dd><dd class="text-sm text-muted">visit slots</dd></div>
           </dl>
         </div>
         <div class="flex justify-center md:justify-end">
