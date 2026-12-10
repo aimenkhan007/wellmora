@@ -8,11 +8,36 @@ let raman: string;
 let siddiqui: string;
 let futureDay: string;
 
-/** A weekday at least 3 days out, so every slot is safely in the future. */
+/**
+ * A weekday beyond the seeded range (the seed fills 7 days back to 14 days ahead), so every clinician's
+ * calendar is empty that day whatever today's date is.
+ */
 function futureWeekday() {
-  let d = addDaysYmd(clinicYmd(), 3);
+  let d = addDaysYmd(clinicYmd(), 16);
   while ([0, 6].includes(weekdayOfYmd(d))) d = addDaysYmd(d, 1);
   return d;
+}
+
+/**
+ * Booking tests use their own patients with empty calendars. The seed gives the named patients visits on
+ * dates relative to today, so on some days a seeded patient is already busy at the slot under test and the
+ * API (correctly) refuses the booking.
+ */
+let freshCount = 0;
+async function patient(label: string): Promise<string> {
+  freshCount++;
+  const [firstName, lastName = 'Test'] = label.split(' ');
+  const p = await prisma().patient.create({
+    data: {
+      clinicId: h.seed.clinicId,
+      mrn: `T${Date.now().toString().slice(-6)}${freshCount}`,
+      firstName: firstName!,
+      lastName,
+      dob: new Date('1990-01-01T00:00:00Z'),
+      sex: 'Not stated',
+    },
+  });
+  return p.id;
 }
 
 async function openSlot(clinicianId: string, token: string, skip = 0) {
@@ -38,7 +63,7 @@ describe('booking', () => {
     const token = await h.login(EMAIL.frontDesk);
     const startsAt = await openSlot(raman, token);
     const res = await h.post('/appointments', token, {
-      patientId: h.seed.patients['Grace Liu'],
+      patientId: await patient('Grace Liu'),
       clinicianId: raman,
       type: 'in_person',
       startsAt,
@@ -59,24 +84,25 @@ describe('booking', () => {
     const token = await h.login(EMAIL.frontDesk);
     const startsAt = await openSlot(siddiqui, token);
     const body = { clinicianId: siddiqui, type: 'video', startsAt, reason: 'Medication review' };
-    const first = await h.post('/appointments', token, { ...body, patientId: h.seed.patients['Hassan Qureshi'] });
+    const first = await h.post('/appointments', token, { ...body, patientId: await patient('Hassan Qureshi') });
     expect(first.status).toBe(201);
-    const second = await h.post('/appointments', token, { ...body, patientId: h.seed.patients['Luis Prado'] });
+    const second = await h.post('/appointments', token, { ...body, patientId: await patient('Luis Prado') });
     expect(second.status).toBe(409);
     expect(second.body.error.code).toBe('DOUBLE_BOOKED');
 
     // Partial overlap (starts 15 minutes in) is also rejected.
     const offset = new Date(new Date(startsAt).getTime() + 15 * 60_000).toISOString();
-    const partial = await h.post('/appointments', token, { ...body, startsAt: offset, patientId: h.seed.patients['Luis Prado'] });
+    const partial = await h.post('/appointments', token, { ...body, startsAt: offset, patientId: await patient('Luis Prado') });
     expect(partial.status).toBe(409);
   });
 
   it('two simultaneous bookings for one slot: exactly one wins', async () => {
     const token = await h.login(EMAIL.frontDesk);
     const startsAt = await openSlot(raman, token, 2);
-    const mk = (patient: string) =>
-      h.post('/appointments', token, { clinicianId: raman, type: 'in_person', startsAt, reason: 'Race test', patientId: h.seed.patients[patient] });
-    const results = await Promise.all([mk('Elena Petrova'), mk('James Bennett'), mk('Sam Whitfield')]);
+    const ids = await Promise.all(['Elena Petrova', 'James Bennett', 'Sam Whitfield'].map(patient));
+    const results = await Promise.all(
+      ids.map((patientId) => h.post('/appointments', token, { clinicianId: raman, type: 'in_person', startsAt, reason: 'Race test', patientId })),
+    );
     const statuses = results.map((r) => r.status).sort();
     expect(statuses).toEqual([201, 409, 409]);
     const count = await prisma().appointment.count({ where: { clinicianId: raman, startsAt: new Date(startsAt), status: 'scheduled' } });
@@ -87,8 +113,8 @@ describe('booking', () => {
     const token = await h.login(EMAIL.frontDesk);
     const a = await openSlot(raman, token, 3);
     const b = await openSlot(raman, token, 4);
-    const one = await h.post('/appointments', token, { clinicianId: raman, type: 'in_person', startsAt: a, reason: 'A', patientId: h.seed.patients['Nora Calloway'] ?? h.seed.patients['Grace Liu'] });
-    const two = await h.post('/appointments', token, { clinicianId: raman, type: 'in_person', startsAt: b, reason: 'B', patientId: h.seed.patients['Daniel Okoye'] });
+    const one = await h.post('/appointments', token, { clinicianId: raman, type: 'in_person', startsAt: a, reason: 'A', patientId: await patient('Nora Calloway') });
+    const two = await h.post('/appointments', token, { clinicianId: raman, type: 'in_person', startsAt: b, reason: 'B', patientId: await patient('Daniel Okoye') });
     expect(one.status).toBe(201);
     expect(two.status).toBe(201);
     const clash = await h.patch(`/appointments/${two.body.appointment.id}`, token, { action: 'reschedule', startsAt: a });
@@ -134,7 +160,7 @@ describe('status changes and roles', () => {
   it('front desk checks in and cancels; cannot complete', async () => {
     const token = await h.login(EMAIL.frontDesk);
     const startsAt = await openSlot(siddiqui, token, 5);
-    const created = await h.post('/appointments', token, { clinicianId: siddiqui, type: 'in_person', startsAt, reason: 'BP', patientId: h.seed.patients['Hassan Qureshi'] });
+    const created = await h.post('/appointments', token, { clinicianId: siddiqui, type: 'in_person', startsAt, reason: 'BP', patientId: await patient('Hassan Qureshi') });
     const id = created.body.appointment.id;
     const checkIn = await h.patch(`/appointments/${id}`, token, { action: 'check_in' });
     expect(checkIn.status).toBe(200);
@@ -158,9 +184,9 @@ describe('status changes and roles', () => {
   it('a cancelled slot can be booked again', async () => {
     const token = await h.login(EMAIL.frontDesk);
     const startsAt = await openSlot(raman, token, 0);
-    const a = await h.post('/appointments', token, { clinicianId: raman, type: 'video', startsAt, reason: 'x', patientId: h.seed.patients['Grace Liu'] });
+    const a = await h.post('/appointments', token, { clinicianId: raman, type: 'video', startsAt, reason: 'x', patientId: await patient('Grace Liu') });
     await h.patch(`/appointments/${a.body.appointment.id}`, token, { action: 'cancel' });
-    const b = await h.post('/appointments', token, { clinicianId: raman, type: 'video', startsAt, reason: 'y', patientId: h.seed.patients['Sam Whitfield'] });
+    const b = await h.post('/appointments', token, { clinicianId: raman, type: 'video', startsAt, reason: 'y', patientId: await patient('Sam Whitfield') });
     expect(b.status).toBe(201);
     expect(h.queue.jobs().some((j) => j.id.startsWith(`reminder-${a.body.appointment.id}`))).toBe(false);
   });

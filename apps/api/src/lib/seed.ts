@@ -304,7 +304,8 @@ export async function seedDemo(db: PrismaClient, now: Date = new Date()): Promis
   const patientDay = new Set<string>(appts.map((a) => `${a.patientId}|${today}`));
   for (let offset = -7; offset <= 14; offset++) {
     const ymd = addDaysYmd(today, offset);
-    if (!isWeekday(ymd)) continue;
+    // Weekends stay empty, except the demo day itself: the Today screen should look like a working day.
+    if (!isWeekday(ymd) && offset !== 0) continue;
     for (const c of CLINICIANS) {
       const target = offset === 0 ? 11 : 7 + Math.floor(rand() * 4);
       let placed = appts.filter((a) => a.clinicianId === clinicians[c.key] && clinicYmd(a.startsAt as Date) === ymd).length;
