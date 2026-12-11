@@ -80,6 +80,7 @@ Everything else has a default in `apps/api/src/vercel-env.ts`, and any of it can
 | `VIDEO_PREVIEW`, `DEMO_MODE`, `DEMO_NIGHTLY_RESET`, `COOKIE_SECURE` | `true` |
 | `RUN_JOBS` | `false` (Vercel Cron does the daily run) |
 | `LOGIN_RATE_LIMIT` | `100` attempts per window |
+| `DASHBOARD_CACHE_SEC` | `0` (no shared cache across serverless instances; `15` when `REDIS_URL` is set) |
 | `CRON_SECRET` | unset: `/cron/daily` then accepts only Vercel's cron user agent. Set it to require a secret instead. |
 
 ---

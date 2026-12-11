@@ -15,9 +15,13 @@ const Env = z.object({
   JWT_REFRESH_SECRET: z.string().min(16),
   ACCESS_TOKEN_TTL_SEC: z.coerce.number().default(15 * 60),
   REFRESH_TOKEN_DAYS: z.coerce.number().default(7),
-  CORS_ORIGINS: z.string().default('http://localhost:3001,http://localhost:8081,http://localhost:4321'),
+  CORS_ORIGINS: z
+    .string()
+    .default('http://localhost:3001,http://localhost:8081,http://localhost:4321'),
   COOKIE_SECURE: bool,
   LOGIN_RATE_LIMIT: z.coerce.number().default(20),
+  /** Seconds the Today dashboard is cached. 0 turns it off (serverless: each instance has its own memory cache). */
+  DASHBOARD_CACHE_SEC: z.coerce.number().int().min(0).default(15),
   /** Demo mode relaxes the video join window to the whole clinic day so the demo works at any hour. */
   DEMO_MODE: bool,
   DEMO_NIGHTLY_RESET: bool,
@@ -61,7 +65,11 @@ export function resetConfig() {
 export function iceServers() {
   const c = config();
   const servers: Array<{ urls: string | string[]; username?: string; credential?: string }> = [
-    { urls: c.STUN_URLS.split(',').map((s) => s.trim()).filter(Boolean) },
+    {
+      urls: c.STUN_URLS.split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    },
   ];
   // A TURN relay is needed for reliable production calls behind strict NATs. Configure by env.
   if (c.TURN_URL) {

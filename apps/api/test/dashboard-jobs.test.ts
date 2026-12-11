@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { addDaysYmd, clinicDateTime, clinicYmd } from '@wellmora/shared';
+import { resetConfig } from '../src/config';
 import { processNoShowSweep, processReminder } from '../src/jobs/processors';
 import { prisma } from '../src/lib/prisma';
 import { EMAIL, harness, shutdown, type Harness } from './helpers';
@@ -26,9 +27,15 @@ describe('GET /dashboard/today', () => {
     expect(d.counts.appointments).toBeGreaterThan(20);
     expect(d.counts.videoDone + d.counts.videoRemaining).toBeLessThanOrEqual(d.counts.video);
     expect(d.videoVisits.length).toBe(d.counts.videoRemaining);
-    expect(d.videoVisits.map((v: any) => v.patient.name)).toEqual(expect.arrayContaining(['Maya Thompson', 'James Bennett', 'Aisha Khan', 'Luis Prado']));
-    expect(d.attention.map((a: any) => a.kind)).toEqual(expect.arrayContaining(['labs', 'refills']));
-    expect(d.attention.find((a: any) => a.kind === 'labs').title).toBe('5 lab results flagged abnormal');
+    expect(d.videoVisits.map((v: any) => v.patient.name)).toEqual(
+      expect.arrayContaining(['Maya Thompson', 'James Bennett', 'Aisha Khan', 'Luis Prado']),
+    );
+    expect(d.attention.map((a: any) => a.kind)).toEqual(
+      expect.arrayContaining(['labs', 'refills']),
+    );
+    expect(d.attention.find((a: any) => a.kind === 'labs').title).toBe(
+      '5 lab results flagged abnormal',
+    );
     expect(d.attention.find((a: any) => a.kind === 'refills').detail).toMatch(/both within policy/);
     expect(d.clinic).toMatchObject({ name: 'Harborview Health Group', clinicians: 4 });
   });
@@ -48,6 +55,21 @@ describe('GET /dashboard/today', () => {
       await h.patch(`/appointments/${next.id}`, token, { action: 'check_in' });
       const c = await h.get('/dashboard/today', token);
       expect(c.headers['x-cache']).toBe('miss');
+    }
+  });
+
+  it('skips the cache when DASHBOARD_CACHE_SEC=0 (serverless without a shared Redis)', async () => {
+    process.env.DASHBOARD_CACHE_SEC = '0';
+    resetConfig();
+    try {
+      const token = await h.login(EMAIL.frontDesk);
+      const a = await h.get('/dashboard/today', token);
+      const b = await h.get('/dashboard/today', token);
+      expect(a.headers['x-cache']).toBe('off');
+      expect(b.headers['x-cache']).toBe('off');
+    } finally {
+      delete process.env.DASHBOARD_CACHE_SEC;
+      resetConfig();
     }
   });
 
@@ -71,12 +93,21 @@ describe('jobs', () => {
     });
     const n = await processNoShowSweep();
     expect(n).toBeGreaterThanOrEqual(1);
-    expect((await prisma().appointment.findUniqueOrThrow({ where: { id: past.id } })).status).toBe('no_show');
+    expect((await prisma().appointment.findUniqueOrThrow({ where: { id: past.id } })).status).toBe(
+      'no_show',
+    );
   });
 
   it('a reminder writes the SMS text to the log and skips push without a device token', async () => {
-    const appt = await prisma().appointment.findFirstOrThrow({ where: { status: 'scheduled', startsAt: { gt: new Date() } }, include: { clinician: true } });
-    const out = await processReminder({ appointmentId: appt.id, startsAt: appt.startsAt.toISOString(), offsetMin: 60 });
+    const appt = await prisma().appointment.findFirstOrThrow({
+      where: { status: 'scheduled', startsAt: { gt: new Date() } },
+      include: { clinician: true },
+    });
+    const out = await processReminder({
+      appointmentId: appt.id,
+      startsAt: appt.startsAt.toISOString(),
+      offsetMin: 60,
+    });
     expect(out).toBe('sent');
     const logs = await prisma().notificationLog.findMany({ where: { appointmentId: appt.id } });
     const sms = logs.find((l) => l.channel === 'sms');
@@ -86,8 +117,16 @@ describe('jobs', () => {
   });
 
   it('a reminder for a moved appointment is dropped as stale', async () => {
-    const appt = await prisma().appointment.findFirstOrThrow({ where: { status: 'scheduled', startsAt: { gt: new Date() } } });
-    expect(await processReminder({ appointmentId: appt.id, startsAt: '2020-01-01T00:00:00.000Z', offsetMin: 60 })).toBe('stale');
+    const appt = await prisma().appointment.findFirstOrThrow({
+      where: { status: 'scheduled', startsAt: { gt: new Date() } },
+    });
+    expect(
+      await processReminder({
+        appointmentId: appt.id,
+        startsAt: '2020-01-01T00:00:00.000Z',
+        offsetMin: 60,
+      }),
+    ).toBe('stale');
   });
 
   it('queue health is visible to admins', async () => {

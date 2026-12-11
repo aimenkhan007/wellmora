@@ -14,6 +14,9 @@ const defaults: Record<string, string> = {
   COOKIE_SECURE: 'true',
   // Staff logins arrive through Vercel's proxy and can share egress addresses, so allow more attempts.
   LOGIN_RATE_LIMIT: '100',
+  // A booking clears the dashboard cache only in the instance that handled it, so other instances would show
+  // a stale Today page. Without a shared Redis, skip the cache.
+  DASHBOARD_CACHE_SEC: env.REDIS_URL ? '15' : '0',
   // The staff app calls the API through its own /api proxy; these are the browser-facing front ends.
   CORS_ORIGINS:
     'https://wellmora-site.vercel.app,https://wellmora-app.vercel.app,https://wellmora-staff.vercel.app',
