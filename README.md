@@ -7,6 +7,19 @@ app for the front desk and doctors, a patient app with video visits, a public we
 
 Every clinician, patient, result and medication here is invented. This is not a medical service.
 
+## Live demo
+
+| App | Link | Sign in as (password `wellmora-demo`) |
+| --- | --- | --- |
+| Website | https://wellmora-site.vercel.app | no sign-in |
+| Staff web app | https://wellmora-staff.vercel.app | `frontdesk@wellmora.demo`, `dr.siddiqui@wellmora.demo` or `admin@wellmora.demo` |
+| Patient app (web version) | https://wellmora-app.vercel.app | `maya@wellmora.demo` |
+| API | https://wellmora-api.vercel.app/health | n/a |
+
+The demo data resets daily. In the hosted demo, video visits are simulated on your device (the full call
+screen with your own camera, but no second party), because the free serverless host cannot relay calls. Run
+the project locally for real peer-to-peer video.
+
 | Staff: Today | Staff: Schedule | Patient app | Video visit |
 | --- | --- | --- | --- |
 | ![Today](docs/screenshots/today.png) | ![Schedule](docs/screenshots/schedule.png) | ![Patient home](docs/screenshots/patient-home.png) | ![Video visit](docs/screenshots/patient-video.png) |
