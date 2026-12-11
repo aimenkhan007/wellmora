@@ -21,7 +21,7 @@ import { patientsRouter } from './routes/patients';
 export function createApp(deps: { queue: JobQueue }) {
   const app = express();
   const c = config();
-  app.set('trust proxy', 1); // behind Render / Vercel proxies
+  app.set('trust proxy', 1); // behind the host's proxy (Hugging Face Spaces or Render) and Vercel
   app.disable('x-powered-by');
 
   app.use(helmet());

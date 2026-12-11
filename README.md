@@ -89,28 +89,30 @@ embedded PostgreSQL, so they run without Docker.
 Nothing here needs a paid plan. Secrets go in each host's settings, never in git.
 The full step-by-step guide, with every setting, is in [docs/DEPLOY.md](docs/DEPLOY.md); this is the short version.
 
-1. **Database: Neon.** Create a free project and copy the connection string.
-2. **Redis: Upstash (optional).** Create a free database and copy the `rediss://` URL. BullMQ polls Redis and
-   can use up the free command quota; leave `REDIS_URL` unset to use the in-memory queue instead.
-3. **API: Render.** New → Blueprint, pick this repo (`render.yaml`). Set `DATABASE_URL`, `REDIS_URL` (optional),
-   `CORS_ORIGINS` (your Vercel and Pages URLs), `PUBLIC_WS_URL` (`wss://<your-api>.onrender.com/ws/signal`) and TURN credentials if you have them. JWT secrets are generated.
-   Migrations run on start and an empty database is seeded with the fictional clinic.
-   Copy the service's deploy hook into the GitHub secret `RENDER_DEPLOY_HOOK_URL`.
-4. **Staff app: Vercel.** Import the repo, root directory `apps/staff`, env `API_URL=https://<your-api>.onrender.com`.
-5. **Website: Cloudflare Pages.** Build command `pnpm --filter @wellmora/site build`, output `apps/site/dist`,
+1. **API: Hugging Face Space (Docker, free CPU, no card).** Create a public Docker Space named `wellmora-api`
+   and upload `infra/hf-space/Dockerfile` and `infra/hf-space/README.md`. The image clones this repo, runs
+   Postgres inside the container, applies migrations and seeds the fictional clinic on boot. No variables are
+   required; `DATABASE_URL` (external Postgres), JWT secrets, `CORS_ORIGINS` and TURN credentials can be set
+   in the Space's settings. The API URL is `https://<hf-user>-wellmora-api.hf.space`.
+2. **Staff app: Vercel.** Import the repo, root directory `apps/staff`, env `API_URL=<the Space URL>`.
+3. **Website: Cloudflare Pages.** Build command `pnpm --filter @wellmora/site build`, output `apps/site/dist`,
    env `PUBLIC_API_URL`, `PUBLIC_PATIENT_APP_URL`, `PUBLIC_SITE_URL`.
-6. **Patient app: EAS.** In `apps/patient`, set `EXPO_PUBLIC_API_URL` in `eas.json` (preview profile), then
-   `npx eas build -p android --profile preview` for an installable APK. The web preview can be exported with
-   `pnpm --filter @wellmora/patient export:web` and hosted as static files.
+4. **Patient app.** The web version is a second Pages project (`expo export --platform web`). For an Android
+   APK, set `EXPO_PUBLIC_API_URL` in `eas.json` (preview profile), then
+   `npx eas build -p android --profile preview`.
+
+`render.yaml` and `infra/api.Dockerfile` remain as an alternative (Render plus an external Postgres such as
+Neon); Render asks for a verified card before it creates services.
 
 CI (`.github/workflows/ci.yml`) runs lint, type check, unit/API tests and the builds, then the Playwright suite,
-and on `main` triggers the Render deploy hook. Vercel and Cloudflare Pages deploy from `main` through their own
-Git integrations.
+and on `main` asks Hugging Face to rebuild the Space (secret `HF_TOKEN`, variable `HF_SPACE`). Vercel and
+Cloudflare Pages deploy from `main` through their own Git integrations.
 
 ### Honest limits
 
-- The free API sleeps after about 15 minutes idle. The first request after that can take up to a minute, and
-  scheduled jobs (reminders, the nightly reset) do not run while it sleeps.
+- The free Space sleeps after about 48 hours without visitors; waking it takes a minute or two. The built-in
+  database resets on every restart, so the demo data starts fresh (and everyone is signed out) after a wake,
+  a rebuild or a settings change.
 - SMS reminders are written to a log table (visible in Settings), not sent.
 - Push notifications need the APK build and an Expo project; they do not work in Expo Go or the web preview.
 - Video uses public STUN only unless you add a TURN relay, so some networks will not connect.

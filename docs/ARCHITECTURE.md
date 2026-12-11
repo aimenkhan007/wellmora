@@ -13,13 +13,13 @@ flowchart LR
     site["Website<br/>Astro on Cloudflare Pages"]
   end
 
-  subgraph API["API (Docker on Render)"]
+  subgraph API["API (Docker on a Hugging Face Space)"]
     rest["Express REST<br/>Zod validation · JWT + refresh rotation<br/>requireRole · audit middleware"]
     ws["WebSocket signalling<br/>/ws/signal"]
     jobs["Jobs<br/>reminders · no-show sweep · nightly reset"]
   end
 
-  db[("PostgreSQL<br/>Neon")]
+  db[("PostgreSQL<br/>in the Space container")]
   redis[("Redis<br/>Upstash, optional")]
   push["Expo push service"]
 
@@ -133,10 +133,10 @@ sequenceDiagram
 
 | Piece | Host | Notes |
 | --- | --- | --- |
-| API | Render free web service (Docker, `render.yaml`) | Sleeps after about 15 minutes idle; the first request after that is slow. Scheduled jobs do not run while it sleeps. |
-| Database | Neon free Postgres | `DATABASE_URL` set in Render. |
+| API | Hugging Face Space, Docker SDK, free CPU (`infra/hf-space/`) | Sleeps after about 48 hours without visitors; waking takes a minute or two. `render.yaml` remains as an alternative host. |
+| Database | Postgres inside the Space container | Resets on every restart and is reseeded on boot. An external Postgres (e.g. Neon) can be set as `DATABASE_URL`. |
 | Redis | Upstash free (optional) | BullMQ polls Redis, which can use up a free command quota. Leaving `REDIS_URL` unset uses the in-memory queue. |
-| Staff app | Vercel Hobby | `API_URL` = the Render URL. |
+| Staff app | Vercel Hobby | `API_URL` = the Space URL. |
 | Website | Cloudflare Pages | Static build from `apps/site`. |
 | Patient app | EAS Build | `preview` profile builds an Android APK. |
 
