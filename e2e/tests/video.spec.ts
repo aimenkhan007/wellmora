@@ -53,6 +53,16 @@ test('clinician and patient complete a video handshake', async ({ browser }) => 
 
   await expect(doctor.getByTestId('call-status')).toContainText('Connected', { timeout: 30_000 });
   await expect(patient.getByTestId('video-status')).toContainText('Connected', { timeout: 30_000 });
+
+  // Hosted on serverless (VIDEO_PREVIEW): each side runs a simulated call, so nothing crosses between them.
+  if (await doctor.getByTestId('preview-notice').isVisible()) {
+    await expect(patient.getByTestId('preview-notice')).toBeVisible();
+    await doctor.getByPlaceholder('Share a note…').fill('Preview note');
+    await doctor.getByRole('button', { name: 'Send note' }).click();
+    await expect(doctor.getByText('Preview note')).toBeVisible();
+    return;
+  }
+
   // Media actually flows: the patient's remote <video> has frames.
   await expect.poll(() => patient.evaluate(() => (document.querySelector('[data-testid="remote-video"] video, video[data-testid="remote-video"]') as HTMLVideoElement | null)?.videoWidth ?? 0)).toBeGreaterThan(0);
 
