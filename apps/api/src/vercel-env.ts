@@ -16,7 +16,7 @@ const defaults: Record<string, string> = {
   LOGIN_RATE_LIMIT: '100',
   // The staff app calls the API through its own /api proxy; these are the browser-facing front ends.
   CORS_ORIGINS:
-    'https://wellmora.vercel.app,https://wellmora-app.vercel.app,https://wellmora-staff.vercel.app',
+    'https://wellmora-site.vercel.app,https://wellmora-app.vercel.app,https://wellmora-staff.vercel.app',
 };
 for (const [k, v] of Object.entries(defaults)) env[k] ??= v;
 

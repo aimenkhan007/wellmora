@@ -10,12 +10,14 @@ install and build commands, so the only value you type is the Neon connection st
 | --- | --- | --- | --- |
 | API (serverless functions) | `wellmora-api` | `./` (repo root) | `https://wellmora-api.vercel.app` |
 | Staff web app | `wellmora-staff` | `apps/staff` | `https://wellmora-staff.vercel.app` |
-| Website | `wellmora` | `apps/site` | `https://wellmora.vercel.app` |
+| Website | `wellmora-site` | `apps/site` | `https://wellmora-site.vercel.app` |
 | Patient app (browser version) | `wellmora-app` | `apps/patient` | `https://wellmora-app.vercel.app` |
 | Database | Neon | n/a | connection string only |
 
 Vercel names a project's URL after the project. If a name is already taken somewhere on Vercel, you get a
-different URL (for example `wellmora-api-abc123.vercel.app`); Step 6 covers that case.
+different URL (for example `wellmora-api-abc123.vercel.app`); Step 6 covers that case. `wellmora.vercel.app`
+belongs to an unrelated site, which is why the website uses `wellmora-site`. A free `*.vercel.app` name can
+also be added to a project under **Settings → Domains**.
 
 ### What the hosted demo does differently
 
@@ -74,7 +76,7 @@ Everything else has a default in `apps/api/src/vercel-env.ts`, and any of it can
 | Setting | Default |
 | --- | --- |
 | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | derived from `DATABASE_URL` (stable across instances); set your own with `openssl rand -hex 32` if you like |
-| `CORS_ORIGINS` | `https://wellmora.vercel.app,https://wellmora-app.vercel.app,https://wellmora-staff.vercel.app` |
+| `CORS_ORIGINS` | `https://wellmora-site.vercel.app,https://wellmora-app.vercel.app,https://wellmora-staff.vercel.app` |
 | `VIDEO_PREVIEW`, `DEMO_MODE`, `DEMO_NIGHTLY_RESET`, `COOKIE_SECURE` | `true` |
 | `RUN_JOBS` | `false` (Vercel Cron does the daily run) |
 | `LOGIN_RATE_LIMIT` | `100` attempts per window |
@@ -103,7 +105,7 @@ Import `wellmora` twice more:
 
 | Setting | Website | Patient app |
 | --- | --- | --- |
-| Project Name | `wellmora` | `wellmora-app` |
+| Project Name | `wellmora-site` | `wellmora-app` |
 | Root Directory | `apps/site` | `apps/patient` |
 | Framework Preset | Astro (detected) | Other |
 | Environment Variables | none if all URLs match the plan | none if the API URL matches the plan |
@@ -119,10 +121,10 @@ Add these under the project's **Settings → Environment Variables**, then **Dep
 | If this URL differs | Set this | In project |
 | --- | --- | --- |
 | API | `API_URL` | `wellmora-staff` |
-| API | `PUBLIC_API_URL` | `wellmora` |
+| API | `PUBLIC_API_URL` | `wellmora-site` |
 | API | `EXPO_PUBLIC_API_URL` | `wellmora-app` (and in `apps/patient/eas.json` for the APK) |
-| Website | `PUBLIC_SITE_URL` | `wellmora` |
-| Patient app | `PUBLIC_PATIENT_APP_URL` | `wellmora` |
+| Website | `PUBLIC_SITE_URL` | `wellmora-site` |
+| Patient app | `PUBLIC_PATIENT_APP_URL` | `wellmora-site` |
 | Website or patient app | `CORS_ORIGINS` = the website, patient app and staff URLs, comma-separated | `wellmora-api` |
 
 URLs use `https://` and have no trailing slash.
