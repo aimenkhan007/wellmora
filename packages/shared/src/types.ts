@@ -190,6 +190,8 @@ export interface JoinResponseDTO {
   appointmentId: string;
   role: 'patient' | 'clinician';
   wsUrl: string;
+  /** Hosted demo without a signalling server: the call is simulated on this device (see createVideoSession). */
+  preview?: boolean;
   iceServers: Array<{ urls: string | string[]; username?: string; credential?: string }>;
   expiresAt: string;
   peerName: string;

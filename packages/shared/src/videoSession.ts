@@ -51,7 +51,16 @@ export interface VideoSession {
   state(): VideoState;
 }
 
-export function createVideoSession(join: JoinResponseDTO, deps: VideoSessionDeps, cb: VideoSessionCallbacks = {}): VideoSession {
+/** Shown in both apps when the hosted demo runs calls in preview mode. */
+export const PREVIEW_CALL_NOTICE =
+  'Hosted demo: this call is simulated. Your camera preview is real, but no one is on the other end. Run the project locally for a real peer-to-peer call.';
+
+export function createVideoSession(
+  join: JoinResponseDTO,
+  deps: VideoSessionDeps,
+  cb: VideoSessionCallbacks = {},
+): VideoSession {
+  if (join.preview) return createPreviewSession(join, deps, cb);
   let state: VideoState = 'connecting';
   let pc: AnyPC | null = null;
   let local: AnyStream | null = null;
@@ -105,7 +114,11 @@ export function createVideoSession(join: JoinResponseDTO, deps: VideoSessionDeps
     const stream = await localReady;
     if (stream) for (const track of stream.getTracks()) peer.addTrack(track, stream);
     peer.addEventListener('icecandidate', (e: any) => {
-      if (e.candidate) send({ type: 'ice', candidate: typeof e.candidate.toJSON === 'function' ? e.candidate.toJSON() : e.candidate });
+      if (e.candidate)
+        send({
+          type: 'ice',
+          candidate: typeof e.candidate.toJSON === 'function' ? e.candidate.toJSON() : e.candidate,
+        });
     });
     peer.addEventListener('track', (e: any) => {
       if (e.streams?.[0]) cb.onRemoteStream?.(e.streams[0]);
@@ -113,7 +126,11 @@ export function createVideoSession(join: JoinResponseDTO, deps: VideoSessionDeps
     peer.addEventListener('connectionstatechange', () => {
       const s = peer.connectionState;
       if (s === 'connected') setState('live');
-      if (s === 'failed') setState('error', 'Could not connect the call. A TURN relay may be needed on this network.');
+      if (s === 'failed')
+        setState(
+          'error',
+          'Could not connect the call. A TURN relay may be needed on this network.',
+        );
     });
     return peer;
   }
@@ -132,7 +149,8 @@ export function createVideoSession(join: JoinResponseDTO, deps: VideoSessionDeps
         break;
       case 'waiting':
         cb.onWaiting?.(msg);
-        if (state === 'lobby' || state === 'patient-waiting' || state === 'peer-left') setState(msg.patientWaiting ? 'patient-waiting' : 'lobby');
+        if (state === 'lobby' || state === 'patient-waiting' || state === 'peer-left')
+          setState(msg.patientWaiting ? 'patient-waiting' : 'lobby');
         break;
       case 'admitted':
         setState('connecting-media');
@@ -226,6 +244,87 @@ export function createVideoSession(join: JoinResponseDTO, deps: VideoSessionDeps
     leave: () => {
       send({ type: 'leave' });
       cleanup();
+      setState('ended');
+    },
+    state: () => state,
+  };
+}
+
+/**
+ * Preview mode for hosts that cannot keep a WebSocket open (serverless). Walks through the same states as a
+ * real call on this device only: waiting room -> admitted -> live -> ended. No media leaves the device.
+ */
+function createPreviewSession(
+  join: JoinResponseDTO,
+  deps: VideoSessionDeps,
+  cb: VideoSessionCallbacks,
+): VideoSession {
+  let state: VideoState = 'connecting';
+  let local: AnyStream | null = null;
+  let closed = false;
+  let startedAt: number | null = null;
+  const timers: Array<ReturnType<typeof setTimeout>> = [];
+  const later = (ms: number, fn: () => void) => {
+    timers.push(setTimeout(() => !closed && fn(), ms));
+  };
+  const setState = (s: VideoState, detail?: string) => {
+    state = s;
+    cb.onState?.(s, detail);
+  };
+
+  deps
+    .getLocalStream()
+    .then((s) => {
+      if (closed) return s?.getTracks().forEach((t) => t.stop());
+      local = s;
+      cb.onLocalStream?.(s);
+    })
+    .catch(() => cb.onLocalStream?.(null));
+
+  const goLive = () => {
+    setState('connecting-media');
+    later(1200, () => {
+      startedAt = Date.now();
+      setState('live');
+    });
+  };
+
+  if (join.role === 'patient') {
+    later(500, () => setState('waiting'));
+    later(5000, goLive); // the "clinician" admits the patient after a few seconds
+  } else {
+    later(500, () => setState('lobby'));
+    later(2000, () => {
+      cb.onWaiting?.({ patientWaiting: true, patientName: join.peerName });
+      setState('patient-waiting');
+    });
+  }
+
+  const stop = () => {
+    closed = true;
+    timers.forEach(clearTimeout);
+    local?.getTracks().forEach((t) => t.stop());
+    cb.onLocalStream?.(null);
+  };
+  const toggle = (kind: 'audio' | 'video', on: boolean) =>
+    local?.getTracks().forEach((t) => {
+      if (t.kind === kind) t.enabled = on;
+    });
+
+  return {
+    admit: () => {
+      if (state === 'patient-waiting') goLive();
+    },
+    sendNote: (text) => cb.onNote?.({ text, from: 'You' }),
+    setAudio: (on) => toggle('audio', on),
+    setVideo: (on) => toggle('video', on),
+    end: () => {
+      cb.onEnded?.(startedAt ? Math.round((Date.now() - startedAt) / 1000) : null);
+      stop();
+      setState('ended');
+    },
+    leave: () => {
+      stop();
       setState('ended');
     },
     state: () => state,

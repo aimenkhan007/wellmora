@@ -30,6 +30,10 @@ const Env = z.object({
   TURN_USERNAME: z.string().optional(),
   TURN_CREDENTIAL: z.string().optional(),
   PUBLIC_WS_URL: z.string().optional(),
+  /** Serverless hosts (Vercel) cannot keep WebSockets open: video joins return a simulated, on-device call. */
+  VIDEO_PREVIEW: bool,
+  /** Vercel Cron sends "Authorization: Bearer <CRON_SECRET>" to /cron/daily. */
+  CRON_SECRET: z.string().optional(),
   EXPO_ACCESS_TOKEN: z.string().optional(),
 });
 

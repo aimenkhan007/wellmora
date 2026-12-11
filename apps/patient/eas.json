@@ -5,7 +5,7 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://wellmora-api.onrender.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://wellmora-api.vercel.app" }
     },
     "production": { "autoIncrement": true }
   }

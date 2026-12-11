@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install -g pnpm@12.28.0 && pnpm install --frozen-lockfile --filter @wellmora/api...",
+  "buildCommand": "pnpm --filter @wellmora/api vercel-build && mkdir -p public",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.mjs": { "includeFiles": "node_modules/.prisma/client/**", "maxDuration": 60 }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
+  "crons": [{ "path": "/cron/daily", "schedule": "0 9 * * *" }]
+}

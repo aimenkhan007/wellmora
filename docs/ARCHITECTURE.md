@@ -10,16 +10,16 @@ flowchart LR
   subgraph Clients
     staff["Staff web app<br/>Next.js on Vercel<br/>front desk · doctors · admin"]
     patient["Patient app<br/>Expo / React Native<br/>Android APK + web preview"]
-    site["Website<br/>Astro on Cloudflare Pages"]
+    site["Website<br/>Astro on Vercel"]
   end
 
-  subgraph API["API (Docker on a Hugging Face Space)"]
+  subgraph API["API (Vercel functions, or Docker for real-time video)"]
     rest["Express REST<br/>Zod validation · JWT + refresh rotation<br/>requireRole · audit middleware"]
     ws["WebSocket signalling<br/>/ws/signal"]
     jobs["Jobs<br/>reminders · no-show sweep · nightly reset"]
   end
 
-  db[("PostgreSQL<br/>in the Space container")]
+  db[("PostgreSQL<br/>Neon")]
   redis[("Redis<br/>Upstash, optional")]
   push["Expo push service"]
 
@@ -133,11 +133,11 @@ sequenceDiagram
 
 | Piece | Host | Notes |
 | --- | --- | --- |
-| API | Hugging Face Space, Docker SDK, free CPU (`infra/hf-space/`) | Sleeps after about 48 hours without visitors; waking takes a minute or two. `render.yaml` remains as an alternative host. |
-| Database | Postgres inside the Space container | Resets on every restart and is reseeded on boot. An external Postgres (e.g. Neon) can be set as `DATABASE_URL`. |
+| API | Vercel Hobby, serverless functions (`/vercel.json`, `api/index.mjs`) | No WebSockets, so video visits run in preview mode (simulated on the device). Vercel Cron calls `/cron/daily` for the no-show sweep and demo reset. `infra/api.Dockerfile` runs the full API, including signalling, on a Docker host. |
+| Database | Neon free Postgres | `DATABASE_URL` in the API project; migrations and the first seed run during the Vercel build. |
 | Redis | Upstash free (optional) | BullMQ polls Redis, which can use up a free command quota. Leaving `REDIS_URL` unset uses the in-memory queue. |
-| Staff app | Vercel Hobby | `API_URL` = the Space URL. |
-| Website | Cloudflare Pages | Static build from `apps/site`. |
-| Patient app | EAS Build | `preview` profile builds an Android APK. |
+| Staff app | Vercel Hobby | `API_URL` = the API URL (proxied through `/api`). |
+| Website | Vercel Hobby | Static Astro build from `apps/site`. |
+| Patient app | Vercel Hobby (web version) and EAS Build | Static web export from `apps/patient`; the `preview` EAS profile builds an Android APK. |
 
 Secrets live in each host's settings, never in git.

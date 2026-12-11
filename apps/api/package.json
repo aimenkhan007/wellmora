@@ -16,9 +16,12 @@
     "db:generate": "prisma generate",
     "seed": "tsx --env-file-if-exists=.env src/scripts/seed-cli.ts",
     "reset-demo": "tsx --env-file-if-exists=.env src/scripts/reset-demo.ts",
-    "openapi": "tsx src/scripts/write-openapi.ts"
+    "openapi": "tsx src/scripts/write-openapi.ts",
+    "vercel-build": "prisma generate && prisma migrate deploy && tsx src/scripts/seed-if-empty.ts && node scripts/build-vercel.mjs"
   },
-  "prisma": { "seed": "tsx src/scripts/seed-cli.ts" },
+  "prisma": {
+    "seed": "tsx src/scripts/seed-cli.ts"
+  },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^7.3.0",
     "@prisma/client": "~6.19.0",
@@ -49,6 +52,7 @@
     "@types/supertest": "^6.0.3",
     "@types/ws": "^8.18.1",
     "embedded-postgres": "17.12.0-beta.19",
+    "esbuild": "^0.28.2",
     "supertest": "^7.1.1",
     "typescript": "~5.8.3",
     "vitest": "^3.2.0"

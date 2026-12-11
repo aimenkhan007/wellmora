@@ -89,30 +89,25 @@ embedded PostgreSQL, so they run without Docker.
 Nothing here needs a paid plan. Secrets go in each host's settings, never in git.
 The full step-by-step guide, with every setting, is in [docs/DEPLOY.md](docs/DEPLOY.md); this is the short version.
 
-1. **API: Hugging Face Space (Docker, free CPU, no card).** Create a public Docker Space named `wellmora-api`
-   and upload `infra/hf-space/Dockerfile` and `infra/hf-space/README.md`. The image clones this repo, runs
-   Postgres inside the container, applies migrations and seeds the fictional clinic on boot. No variables are
-   required; `DATABASE_URL` (external Postgres), JWT secrets, `CORS_ORIGINS` and TURN credentials can be set
-   in the Space's settings. The API URL is `https://<hf-user>-wellmora-api.hf.space`.
-2. **Staff app: Vercel.** Import the repo, root directory `apps/staff`, env `API_URL=<the Space URL>`.
-3. **Website: Cloudflare Pages.** Build command `pnpm --filter @wellmora/site build`, output `apps/site/dist`,
-   env `PUBLIC_API_URL`, `PUBLIC_PATIENT_APP_URL`, `PUBLIC_SITE_URL`.
-4. **Patient app.** The web version is a second Pages project (`expo export --platform web`). For an Android
-   APK, set `EXPO_PUBLIC_API_URL` in `eas.json` (preview profile), then
-   `npx eas build -p android --profile preview`.
+1. **Database: Neon.** Create a free project and copy the direct connection string.
+2. **Four Vercel projects from this repo (Hobby plan).** API (root `./`, env `DATABASE_URL`), staff app
+   (`apps/staff`), website (`apps/site`) and patient app web version (`apps/patient`). Each `vercel.json` holds
+   the install and build commands and defaults to the planned `*.vercel.app` URLs. The API build applies
+   migrations and seeds the fictional clinic on an empty database.
+3. **Patient app APK (optional): EAS.** `npx eas build -p android --profile preview` in `apps/patient`.
 
-`render.yaml` and `infra/api.Dockerfile` remain as an alternative (Render plus an external Postgres such as
-Neon); Render asks for a verified card before it creates services.
+On Vercel the API runs as serverless functions. Video visits there are simulated on the device (no WebSocket
+relay), and a daily Vercel Cron runs the no-show sweep and demo reset. For real calls, run the project
+locally, or run `infra/api.Dockerfile` on a Docker host (`render.yaml` describes Render).
 
-CI (`.github/workflows/ci.yml`) runs lint, type check, unit/API tests and the builds, then the Playwright suite,
-and on `main` asks Hugging Face to rebuild the Space (secret `HF_TOKEN`, variable `HF_SPACE`). Vercel and
-Cloudflare Pages deploy from `main` through their own Git integrations.
+CI (`.github/workflows/ci.yml`) runs lint, type check, unit/API tests and the builds, then the Playwright suite.
+Vercel deploys `main` through its Git integration.
 
 ### Honest limits
 
-- The free Space sleeps after about 48 hours without visitors; waking it takes a minute or two. The built-in
-  database resets on every restart, so the demo data starts fresh (and everyone is signed out) after a wake,
-  a rebuild or a settings change.
+- In the hosted demo, video visits are simulated on the device (camera preview and the full call flow, no
+  second party). Real peer-to-peer calls need the API running locally or in its Docker image.
+- The hosted demo data resets once a day.
 - SMS reminders are written to a log table (visible in Settings), not sent.
 - Push notifications need the APK build and an Expo project; they do not work in Expo Go or the web preview.
 - Video uses public STUN only unless you add a TURN relay, so some networks will not connect.

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install -g pnpm@12.28.0 && pnpm install --frozen-lockfile --filter @wellmora/patient...",
+  "buildCommand": "CI=1 EXPO_PUBLIC_API_URL=${EXPO_PUBLIC_API_URL:-https://wellmora-api.vercel.app} npx expo export --platform web",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

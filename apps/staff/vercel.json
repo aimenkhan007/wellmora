@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "npm install -g pnpm@12.28.0 && pnpm install --frozen-lockfile --filter @wellmora/staff...",
+  "buildCommand": "API_URL=${API_URL:-https://wellmora-api.vercel.app} pnpm build"
+}
