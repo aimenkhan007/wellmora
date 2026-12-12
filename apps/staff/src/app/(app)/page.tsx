@@ -26,8 +26,8 @@ export default function TodayPage() {
         title={`Today at ${data?.clinic.name.split(' ')[0] ?? 'Harborview'}`}
         actions={
           <>
-            <PatientSearch className="w-[420px] max-w-full" />
-            <Button size="lg" className="h-14 px-7 text-[17px]" onClick={() => setBooking(true)}>
+            <PatientSearch className="w-full md:w-[420px]" />
+            <Button size="lg" className="h-14 w-full px-7 text-[17px] sm:w-auto" onClick={() => setBooking(true)}>
               <Plus className="h-5 w-5" aria-hidden /> New appointment
             </Button>
           </>
@@ -40,7 +40,7 @@ export default function TodayPage() {
         </Card>
       ) : (
         <>
-          <section aria-label="Today in numbers" className="mb-8 grid grid-cols-2 gap-5 xl:grid-cols-4">
+          <section aria-label="Today in numbers" className="mb-6 grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 sm:gap-5 md:mb-8 xl:grid-cols-4">
             {isLoading || !data ? (
               Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-[150px] rounded-2xl" />)
             ) : (
@@ -53,7 +53,7 @@ export default function TodayPage() {
             )}
           </section>
 
-          <div className="grid gap-6 xl:grid-cols-[1fr_400px]">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_400px]">
             <WaitingRoom data={data} loading={isLoading} />
             <div className="space-y-6">
               <VideoVisits data={data} loading={isLoading} />
@@ -69,10 +69,10 @@ export default function TodayPage() {
 
 function Kpi({ label, value, note }: { label: string; value: number; note: string }) {
   return (
-    <Card className="px-8 py-7">
-      <p className="text-[17px] text-muted">{label}</p>
-      <p className="my-2 text-[44px] font-bold leading-none text-ink">{value}</p>
-      <p className="text-[15px] text-muted">{note}</p>
+    <Card className="min-w-0 px-4 py-5 sm:px-8 sm:py-7">
+      <p className="text-base text-muted sm:text-[17px]">{label}</p>
+      <p className="my-2 text-[36px] font-bold leading-none text-ink sm:text-[44px]">{value}</p>
+      <p className="text-base sm:text-[15px] text-muted">{note}</p>
     </Card>
   );
 }
@@ -86,10 +86,10 @@ function WaitingRoom({ data, loading }: { data?: DashboardTodayDTO; loading: boo
   });
 
   return (
-    <Card className="self-start p-8">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-[22px] font-semibold">Waiting room and next up</h2>
-        <Link href="/schedule" className="inline-flex items-center gap-1.5 text-[17px] font-semibold text-brand hover:underline">
+    <Card className="min-w-0 self-start p-4 sm:p-8">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <h2 className="text-[20px] font-semibold sm:text-[22px]">Waiting room and next up</h2>
+        <Link href="/schedule" className="inline-flex min-h-11 items-center gap-1.5 text-[17px] font-semibold text-brand hover:underline">
           Open schedule <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
@@ -98,7 +98,47 @@ function WaitingRoom({ data, loading }: { data?: DashboardTodayDTO; loading: boo
       ) : data.queue.length === 0 ? (
         <EmptyState title="Nobody is waiting" detail="Checked-in patients and the next appointments show up here." />
       ) : (
-        <div className="overflow-x-auto">
+        <>
+        {/* Phones: one card per patient. */}
+        <ul className="space-y-3 md:hidden" data-testid="queue-cards">
+          {data.queue.map((a) => (
+            <li key={a.id} className="rounded-xl border border-line p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <Link href={`/patients/${a.patient.id}`} className="inline-flex min-h-11 items-center text-[17px] font-semibold text-brand hover:underline">
+                    {a.patient.name}
+                  </Link>
+                  <p className="text-base text-muted">
+                    {a.patient.age} · MRN {a.patient.mrn}
+                  </p>
+                </div>
+                <span className="shrink-0 pt-2.5">
+                  <StatusBadge status={a.status} type={a.type} joined={!!a.patientJoinedAt} />
+                </span>
+              </div>
+              <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-base">
+                <dt className="text-muted">Clinician</dt>
+                <dd>{a.clinician.name}</dd>
+                <dt className="text-muted">Reason</dt>
+                <dd>{a.reason}</dd>
+                <dt className="text-muted">Wait</dt>
+                <dd>{a.waitLabel}</dd>
+              </dl>
+              {a.status === 'scheduled' && a.type === 'in_person' && can('admin', 'front_desk', 'doctor') && (
+                <Button
+                  variant="outline"
+                  className="mt-3 w-full"
+                  disabled={checkIn.isPending}
+                  onClick={() => checkIn.mutate(a.id)}
+                  aria-label={`Check in ${a.patient.name}`}
+                >
+                  Check in
+                </Button>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-line text-[13px] font-semibold uppercase tracking-wider text-muted">
@@ -113,16 +153,16 @@ function WaitingRoom({ data, loading }: { data?: DashboardTodayDTO; loading: boo
               {data.queue.map((a) => (
                 <tr key={a.id} className="border-b border-line last:border-0">
                   <td className="px-3 py-4">
-                    <Link href={`/patients/${a.patient.id}`} className="text-[17px] font-semibold text-brand hover:underline">
+                    <Link href={`/patients/${a.patient.id}`} className="inline-flex min-h-11 items-center text-[17px] font-semibold text-brand hover:underline">
                       {a.patient.name}
                     </Link>
-                    <p className="text-[15px] text-muted">
+                    <p className="text-base sm:text-[15px] text-muted">
                       {a.patient.age} · MRN {a.patient.mrn}
                     </p>
                   </td>
                   <td className="px-3 py-4">
                     <p className="text-[17px]">{a.clinician.name}</p>
-                    <p className="text-[15px] text-muted">{a.clinician.specialty}</p>
+                    <p className="text-base sm:text-[15px] text-muted">{a.clinician.specialty}</p>
                   </td>
                   <td className="px-3 py-4 text-[17px]">{a.reason}</td>
                   <td className="px-3 py-4 text-[17px]">{a.waitLabel}</td>
@@ -147,6 +187,7 @@ function WaitingRoom({ data, loading }: { data?: DashboardTodayDTO; loading: boo
             </tbody>
           </table>
         </div>
+        </>
       )}
     </Card>
   );
@@ -157,10 +198,10 @@ function VideoVisits({ data, loading }: { data?: DashboardTodayDTO; loading: boo
   const router = useRouter();
   const visits = data?.videoVisits ?? [];
   return (
-    <Card className="p-8">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-[22px] font-semibold">Video visits</h2>
-        {data && <span className="rounded-full bg-mint-soft px-3 py-1 text-[15px] font-semibold text-[#0b5e57]">{visits.length} left today</span>}
+    <Card className="min-w-0 p-4 sm:p-8">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-[20px] font-semibold sm:text-[22px]">Video visits</h2>
+        {data && <span className="rounded-full bg-mint-soft px-3 py-1 text-base sm:text-[15px] font-semibold text-[#0b5e57]">{visits.length} left today</span>}
       </div>
       {loading ? (
         <LoadingRows rows={4} />
@@ -172,14 +213,14 @@ function VideoVisits({ data, loading }: { data?: DashboardTodayDTO; loading: boo
             const mine = user?.clinicianId === v.clinician.id || user?.role === 'admin';
             const content = (
               <>
-                <Avatar initials={v.patient.initials} className="h-14 w-14 text-base" />
+                <Avatar initials={v.patient.initials} className="h-12 w-12 text-base sm:h-14 sm:w-14" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[17px] font-semibold">{v.patient.name}</p>
-                  <p className="truncate text-[15px] text-muted">
+                  <p className="truncate text-base sm:text-[15px] text-muted">
                     {formatTime(v.startsAt)} · {shortDr(v.clinician.name)}
                   </p>
                 </div>
-                <span className={cn('text-right text-[15px] font-semibold', v.label === 'In waiting room' ? 'text-brand' : 'text-ink')}>{v.label}</span>
+                <span className={cn('text-right text-base sm:text-[15px] font-semibold', v.label === 'In waiting room' ? 'text-brand' : 'text-ink')}>{v.label}</span>
               </>
             );
             return (
@@ -187,12 +228,12 @@ function VideoVisits({ data, loading }: { data?: DashboardTodayDTO; loading: boo
                 {mine ? (
                   <button
                     onClick={() => router.push(`/telehealth/${v.id}`)}
-                    className="flex w-full items-center gap-4 rounded-xl bg-canvas px-4 py-3.5 text-left hover:bg-mint-wash"
+                    className="flex w-full items-center gap-3 rounded-xl bg-canvas px-3 py-3.5 text-left hover:bg-mint-wash sm:gap-4 sm:px-4"
                   >
                     {content}
                   </button>
                 ) : (
-                  <div className="flex items-center gap-4 rounded-xl bg-canvas px-4 py-3.5">{content}</div>
+                  <div className="flex items-center gap-3 rounded-xl bg-canvas px-3 py-3.5 sm:gap-4 sm:px-4">{content}</div>
                 )}
               </li>
             );
@@ -206,8 +247,8 @@ function VideoVisits({ data, loading }: { data?: DashboardTodayDTO; loading: boo
 function Attention({ data, loading }: { data?: DashboardTodayDTO; loading: boolean }) {
   const dot = { red: 'bg-[#d92d20]', amber: 'bg-[#c2570c]', teal: 'bg-brand' };
   return (
-    <Card className="p-8">
-      <h2 className="mb-4 text-[22px] font-semibold">Needs attention</h2>
+    <Card className="min-w-0 p-4 sm:p-8">
+      <h2 className="mb-4 text-[20px] font-semibold sm:text-[22px]">Needs attention</h2>
       {loading ? (
         <LoadingRows rows={3} />
       ) : !data?.attention.length ? (
@@ -216,11 +257,11 @@ function Attention({ data, loading }: { data?: DashboardTodayDTO; loading: boole
         <ul className="space-y-3">
           {data.attention.map((a) => (
             <li key={a.kind}>
-              <Link href={a.href} className="flex gap-3.5 rounded-xl border border-line px-5 py-4 hover:bg-canvas">
+              <Link href={a.href} className="flex gap-3.5 rounded-xl border border-line px-4 py-4 hover:bg-canvas sm:px-5">
                 <span className={cn('mt-2 h-3 w-3 shrink-0 rounded-full', dot[a.tone])} aria-hidden />
                 <span>
                   <span className="block text-[17px] font-semibold">{a.title}</span>
-                  <span className="block text-[15px] text-muted">{a.detail}</span>
+                  <span className="block text-base sm:text-[15px] text-muted">{a.detail}</span>
                 </span>
               </Link>
             </li>

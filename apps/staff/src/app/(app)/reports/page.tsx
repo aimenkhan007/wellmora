@@ -41,20 +41,20 @@ export default function ReportsPage() {
         </Card>
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5">
             <Stat label="Appointments this week" value={String(all.length)} />
             <Stat label="Video share" value={`${videoShare}%`} />
             <Stat label="No-show rate so far" value={`${noShowRate}%`} note={avgCall ? `Average video call ${avgCall} min` : undefined} />
           </div>
-          <Card className="p-8">
+          <Card className="p-4 sm:p-8">
             <h2 className="mb-1 text-xl font-semibold">Appointments per day</h2>
-            <div className="mb-6 flex gap-5 text-sm text-muted">
+            <div className="mb-6 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
               <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-blue-line" aria-hidden /> In person</span>
               <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-brand" aria-hidden /> Video</span>
             </div>
-            <div className="flex h-64 items-end gap-6" role="img" aria-label={rows.map((r) => `${formatDayShort(clinicDateTime(r.day, 12))}: ${r.inPerson} in person, ${r.video} video`).join('; ')}>
+            <div className="flex h-64 items-end gap-2 sm:gap-6" role="img" aria-label={rows.map((r) => `${formatDayShort(clinicDateTime(r.day, 12))}: ${r.inPerson} in person, ${r.video} video`).join('; ')}>
               {rows.map((r) => (
-                <div key={r.day} className="flex flex-1 flex-col items-center gap-2">
+                <div key={r.day} className="flex min-w-0 flex-1 flex-col items-center gap-2">
                   <span className="text-sm font-semibold tabular-nums">{r.inPerson + r.video}</span>
                   <div className="flex w-full max-w-20 flex-col overflow-hidden rounded-t-lg" style={{ height: `${((r.inPerson + r.video) / max) * 200}px` }}>
                     <div className="bg-brand" style={{ flex: r.video }} />
@@ -73,7 +73,7 @@ export default function ReportsPage() {
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <Card className="px-7 py-6">
+    <Card className="px-5 py-5 sm:px-7 sm:py-6">
       <p className="text-muted">{label}</p>
       <p className="mt-1 text-4xl font-bold">{value}</p>
       {note && <p className="mt-1 text-sm text-muted">{note}</p>}

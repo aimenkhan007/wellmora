@@ -17,7 +17,7 @@ export default function PatientsPage() {
   return (
     <>
       <PageHeader eyebrow="Harborview Health Group · fictional patients" title="Patients" />
-      <Card className="p-6">
+      <Card className="p-4 sm:p-6">
         <label htmlFor="patient-filter" className="sr-only">
           Filter by name or MRN
         </label>
@@ -29,7 +29,21 @@ export default function PatientsPage() {
         ) : !data?.length ? (
           <EmptyState title="No patients match" detail="Try a last name or a 5-digit MRN." />
         ) : (
-          <div className="overflow-x-auto">
+          <div>
+            <ul className="divide-y divide-line md:hidden" data-testid="patient-cards">
+              {data.map((p) => (
+                <li key={p.id}>
+                  <Link href={`/patients/${p.id}`} className="block py-3 hover:bg-canvas">
+                    <span className="block text-[17px] font-semibold text-brand">{p.name}</span>
+                    <span className="block text-muted">
+                      MRN {p.mrn} · {p.age} · {p.sex}
+                    </span>
+                    <span className="block text-muted">{p.primaryClinician?.name ?? 'No primary clinician'}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-line text-[13px] font-semibold uppercase tracking-wider text-muted">
@@ -43,8 +57,8 @@ export default function PatientsPage() {
               <tbody>
                 {data.map((p) => (
                   <tr key={p.id} className="border-b border-line last:border-0">
-                    <td className="px-3 py-3.5">
-                      <Link href={`/patients/${p.id}`} className="font-semibold text-brand hover:underline">
+                    <td className="px-3 py-1.5">
+                      <Link href={`/patients/${p.id}`} className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">
                         {p.name}
                       </Link>
                     </td>
@@ -58,6 +72,7 @@ export default function PatientsPage() {
                 ))}
               </tbody>
             </table>
+            </div>
             <p className="mt-4 text-sm text-muted">Showing up to 25 results. All names, numbers and emails are fictional.</p>
           </div>
         )}

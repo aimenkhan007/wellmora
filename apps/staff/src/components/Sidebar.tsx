@@ -33,24 +33,34 @@ const NAV: Array<{ href: string; label: string; icon: LucideIcon }> = [
 ];
 
 export function Sidebar() {
+  return (
+    <aside className="on-dark sticky top-0 hidden h-screen w-[272px] shrink-0 flex-col overflow-y-auto bg-deep px-5 py-7 text-white lg:flex">
+      <Link href="/" className="mb-8 px-2" aria-label="Wellmora, go to Today">
+        <Logo />
+      </Link>
+      <NavContents />
+    </aside>
+  );
+}
+
+/** Nav links plus the clinic card, user and demo label. Shared by the desktop sidebar and the mobile drawer. */
+export function NavContents({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const onRecord = pathname.startsWith('/patients/');
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
-    <aside className="on-dark sticky top-0 flex h-screen w-[272px] shrink-0 flex-col overflow-y-auto bg-deep px-5 py-7 text-white">
-      <Link href="/" className="mb-8 px-2" aria-label="Wellmora, go to Today">
-        <Logo />
-      </Link>
+    <>
       <nav aria-label="Main" className="flex flex-col gap-1.5">
         {NAV.map(({ href, label, icon: Icon }) => (
           <Link
             key={href}
             href={href}
+            onClick={onNavigate}
             aria-current={isActive(href) ? 'page' : undefined}
             className={cn(
-              'flex items-center gap-3.5 rounded-xl px-4 py-3 text-[17px] font-medium text-white/90 transition-colors hover:bg-white/5',
+              'flex min-h-11 items-center gap-3.5 rounded-xl px-4 py-3 text-[17px] font-medium text-white/90 transition-colors hover:bg-white/5',
               isActive(href) && 'bg-deep-2 text-white',
             )}
           >
@@ -60,7 +70,7 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="mt-auto space-y-3">
+      <div className="mt-auto space-y-3 pt-6">
         {onRecord ? (
           <div className="rounded-xl bg-deep-2 p-4 text-sm leading-relaxed text-white/90">
             Every view of a record is written to the audit log with user, time and reason.
@@ -77,13 +87,17 @@ export function Sidebar() {
               <p className="truncate font-medium">{user.name}</p>
               <p className="text-white/75">{ROLE_LABEL[user.role]}</p>
             </div>
-            <button onClick={() => void logout()} className="rounded-lg p-2 text-white/85 hover:bg-white/10" aria-label="Sign out">
+            <button
+              onClick={() => void logout()}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white/85 hover:bg-white/10"
+              aria-label="Sign out"
+            >
               <LogOut className="h-4 w-4" />
             </button>
           </div>
         )}
         <p className="px-2 text-xs text-mint">{DEMO_LABEL}</p>
       </div>
-    </aside>
+    </>
   );
 }

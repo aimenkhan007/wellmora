@@ -120,8 +120,8 @@ export function NewAppointmentDialog({
           <div>
             <Label>Patient</Label>
             {patient ? (
-              <div className="flex items-center justify-between rounded-xl border border-line px-4 py-3">
-                <span>
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-line py-1 pl-4 pr-1">
+                <span className="min-w-0">
                   <span className="font-semibold">{patient.name}</span> <span className="text-muted">· MRN {patient.mrn}</span>
                 </span>
                 <Button type="button" variant="ghost" size="sm" onClick={() => setPatient(undefined)}>
@@ -144,7 +144,7 @@ export function NewAppointmentDialog({
                 setClinicianId(e.target.value);
                 setStartsAt('');
               }}
-              className="h-11 w-full rounded-xl border border-line bg-white px-3"
+              className="h-11 w-full rounded-xl border border-line bg-white px-3 text-base sm:text-[15px]"
             >
               {clinicians.data?.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -171,14 +171,14 @@ export function NewAppointmentDialog({
         {!reschedule && (
           <fieldset>
             <legend className="mb-1.5 text-sm font-medium">Visit type</legend>
-            <div className="inline-flex rounded-xl bg-canvas p-1">
+            <div className="flex rounded-xl bg-canvas p-1 sm:inline-flex">
               {(['in_person', 'video'] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
                   aria-pressed={type === t}
                   onClick={() => setType(t)}
-                  className={cn('rounded-lg px-4 py-2 text-sm font-semibold text-muted', type === t && 'bg-white text-brand shadow-sm')}
+                  className={cn('min-h-11 flex-1 rounded-lg px-4 text-sm font-semibold text-muted sm:flex-none', type === t && 'bg-white text-brand shadow-sm')}
                 >
                   {t === 'video' ? 'Video visit' : 'In person'}
                 </button>
@@ -214,7 +214,7 @@ export function NewAppointmentDialog({
             {error}
           </p>
         )}
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
@@ -233,7 +233,7 @@ function SlotButton({ selected, onClick, label }: { selected: boolean; onClick: 
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={cn('h-10 rounded-lg border text-sm font-semibold', selected ? 'border-brand bg-brand text-white' : 'border-line bg-white text-ink hover:border-brand')}
+      className={cn('h-11 rounded-lg border text-sm font-semibold lg:h-10', selected ? 'border-brand bg-brand text-white' : 'border-line bg-white text-ink hover:border-brand')}
     >
       {label}
     </button>

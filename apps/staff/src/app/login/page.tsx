@@ -47,17 +47,17 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[1fr_1.1fr]">
-      <section className="on-dark flex flex-col justify-between bg-deep p-10 text-white lg:p-14">
+      <section className="on-dark flex flex-col justify-between bg-deep p-6 text-white sm:p-10 lg:p-14">
         <Logo />
-        <div className="my-12 max-w-md">
+        <div className="my-8 max-w-md sm:my-12">
           <p className="mb-3 inline-block rounded-full bg-mint px-3 py-1 text-xs font-semibold text-deep">{DEMO_LABEL}</p>
-          <h1 className="text-4xl font-bold leading-tight">Staff workspace for Harborview Health Group</h1>
+          <h1 className="text-[28px] font-bold leading-tight sm:text-4xl">Staff workspace for Harborview Health Group</h1>
           <p className="mt-4 text-white/85">Schedules, records and video visits in one place. {PRIVACY_LINE}</p>
         </div>
         <p className="max-w-lg text-sm leading-relaxed text-white/75">{ATTRIBUTION}</p>
       </section>
 
-      <section className="flex items-center justify-center p-8">
+      <section className="flex items-center justify-center px-4 py-8 sm:p-8">
         <div className="w-full max-w-md">
           <h2 className="text-2xl font-bold">Sign in</h2>
           <p className="mb-6 mt-1 text-muted">Use a demo account below, or type one in.</p>
@@ -80,7 +80,7 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <Card className="mt-8 p-5">
+          <Card className="mt-8 p-4 sm:p-5">
             <h3 className="font-semibold">Demo accounts</h3>
             {demo.isLoading && <p className="mt-2 text-sm text-muted">Waking the demo API. This can take up to a minute on the free host…</p>}
             {demo.isError && <p className="mt-2 text-sm text-red-800">The demo API is not reachable right now.</p>}
@@ -91,14 +91,14 @@ export default function LoginPage() {
                 </p>
                 <ul className="mt-3 divide-y divide-line">
                   {staffAccounts.map((a) => (
-                    <li key={a.email} className="flex items-center justify-between gap-3 py-2.5">
+                    <li key={a.email} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-2.5">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{a.name}</p>
-                        <p className="truncate text-sm text-muted">
+                        <p className="break-all text-sm text-muted sm:truncate sm:break-normal">
                           {a.label} · {a.email}
                         </p>
                       </div>
-                      <Button size="sm" variant="outline" disabled={busy} onClick={() => void signIn(undefined, { email: a.email, password: demo.data.password })}>
+                      <Button size="sm" variant="outline" className="w-full shrink-0 sm:w-auto" disabled={busy} onClick={() => void signIn(undefined, { email: a.email, password: demo.data.password })}>
                         Sign in as {a.label.toLowerCase()}
                       </Button>
                     </li>

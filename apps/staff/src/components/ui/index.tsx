@@ -14,9 +14,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
     <button
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-        size === 'sm' && 'h-9 px-3 text-sm',
-        size === 'md' && 'h-11 px-5 text-[15px]',
+        'inline-flex min-w-11 items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+        size === 'sm' && 'h-11 px-3 text-sm lg:h-9',
+        size === 'md' && 'h-11 px-5 text-base sm:text-[15px]',
         size === 'lg' && 'h-12 px-6 text-base',
         variant === 'primary' && 'bg-brand text-white hover:bg-brand-dark',
         variant === 'outline' && 'border border-line bg-white text-ink hover:bg-canvas',
@@ -38,7 +38,7 @@ export const Card = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) =>
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(({ className, ...props }, ref) => (
   <input
     ref={ref}
-    className={cn('h-11 w-full rounded-xl border border-line bg-white px-4 text-[15px] text-ink placeholder:text-muted focus:border-brand focus:outline-none', className)}
+    className={cn('h-11 w-full rounded-xl border border-line bg-white px-4 text-base sm:text-[15px] text-ink placeholder:text-muted focus:border-brand focus:outline-none', className)}
     {...props}
   />
 ));
@@ -166,7 +166,7 @@ export function Dialog({
         <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-deep/40" />
         <DialogPrimitive.Content
           className={cn(
-            'fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-white p-6 shadow-xl',
+            'fixed left-1/2 top-1/2 z-50 max-h-[90dvh] w-[calc(100vw-1.5rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-white p-5 shadow-xl sm:w-[calc(100vw-2rem)] sm:p-6',
             wide ? 'max-w-2xl' : 'max-w-lg',
           )}
         >
@@ -179,7 +179,7 @@ export function Dialog({
                 <DialogPrimitive.Description className="sr-only">{title}</DialogPrimitive.Description>
               )}
             </div>
-            <DialogPrimitive.Close className="rounded-lg p-1 text-muted hover:bg-canvas" aria-label="Close">
+            <DialogPrimitive.Close className="-m-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-canvas" aria-label="Close">
               <X className="h-5 w-5" />
             </DialogPrimitive.Close>
           </div>
@@ -192,12 +192,12 @@ export function Dialog({
 
 export function PageHeader({ eyebrow, title, actions }: { eyebrow?: ReactNode; title: string; actions?: ReactNode }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        {eyebrow && <p className="mb-1 text-[15px] text-muted">{eyebrow}</p>}
-        <h1 className="text-[34px] font-bold leading-tight tracking-tight text-ink">{title}</h1>
+    <div className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:flex-wrap md:items-end md:justify-between">
+      <div className="min-w-0">
+        {eyebrow && <p className="mb-1 text-base text-muted sm:text-[15px]">{eyebrow}</p>}
+        <h1 className="text-[28px] font-bold leading-tight tracking-tight text-ink sm:text-[34px]">{title}</h1>
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+      {actions && <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:w-auto">{actions}</div>}
     </div>
   );
 }

@@ -26,7 +26,7 @@ export default function PatientRecordPage() {
 
   return (
     <>
-      <Link href="/" className="mb-6 inline-flex items-center gap-2 text-[17px] font-semibold text-brand hover:underline">
+      <Link href="/" className="mb-4 inline-flex min-h-11 items-center gap-2 text-[17px] md:mb-6 font-semibold text-brand hover:underline">
         <ArrowLeft className="h-4 w-4" aria-hidden /> Back to today
       </Link>
       <ReasonDialog
@@ -47,7 +47,7 @@ export default function PatientRecordPage() {
       ) : record.isLoading || !record.data ? (
         <div className="space-y-6">
           <Skeleton className="h-36 rounded-2xl" />
-          <div className="grid grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
             {Array.from({ length: 4 }, (_, i) => (
               <Skeleton key={i} className="h-36 rounded-2xl" />
             ))}
@@ -72,33 +72,33 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
 
   return (
     <div className="space-y-6">
-      <Card className="flex flex-wrap items-center gap-6 px-9 py-8">
-        <Avatar initials={p.initials} size="xl" className="h-24 w-24 text-3xl" />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-[38px] font-bold leading-tight">{p.name}</h1>
-          <p className="text-[19px] text-muted">
+      <Card className="flex flex-wrap items-center gap-4 px-5 py-5 sm:gap-6 sm:px-9 sm:py-8">
+        <Avatar initials={p.initials} size="xl" className="h-16 w-16 text-2xl sm:h-24 sm:w-24 sm:text-3xl" />
+        <div className="min-w-0 flex-1 basis-48">
+          <h1 className="text-[28px] font-bold leading-tight sm:text-[38px]">{p.name}</h1>
+          <p className="text-base text-muted sm:text-[19px]">
             {p.age} · {p.sex} · MRN {p.mrn}
             {p.primaryClinician && ` · Primary clinician ${p.primaryClinician.name}`}
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           {can('admin', 'doctor') && (
             <Button
               size="lg"
-              className="h-14 px-7 text-[18px]"
+              className="h-12 px-7 text-[17px] sm:h-14 sm:text-[18px]"
               onClick={() => (todaysVideo ? router.push(`/telehealth/${todaysVideo.id}`) : setBooking('video'))}
               title={todaysVideo ? `Video visit at ${formatTime(todaysVideo.startsAt)}` : 'No video visit booked today: book one'}
             >
               Start video visit
             </Button>
           )}
-          <Button size="lg" variant="outline" className="h-14 px-7 text-[18px]" onClick={() => setBooking('follow-up')}>
+          <Button size="lg" variant="outline" className="h-12 px-7 text-[17px] sm:h-14 sm:text-[18px]" onClick={() => setBooking('follow-up')}>
             Book follow-up
           </Button>
         </div>
       </Card>
 
-      <section aria-label="Vitals" className="grid grid-cols-2 gap-5 xl:grid-cols-4">
+      <section aria-label="Vitals" className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
         <Vital label="Blood pressure" value={v.bloodPressure ? `${v.bloodPressure.systolic}/${v.bloodPressure.diastolic}` : '—'} unit="mmHg" note={v.bloodPressure?.status} />
         <Vital label="Heart rate" value={v.heartRate ? String(v.heartRate.value) : '—'} unit="bpm" note={v.heartRate?.status} />
         <Vital label="Weight" value={v.weight ? String(v.weight.value) : '—'} unit="kg" note={v.weight?.note} />
@@ -106,14 +106,17 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
       </section>
 
       {data.upcoming.length > 0 && (
-        <p className="text-[15px] text-muted">
+        <p className="text-base sm:text-[15px] text-muted">
           Next appointment: {formatDayShort(data.upcoming[0]!.startsAt)} at {formatTime(data.upcoming[0]!.startsAt)} with {data.upcoming[0]!.clinician.name} ·{' '}
           {data.upcoming[0]!.type === 'video' ? 'video' : 'in person'}
         </p>
       )}
 
       <Tabs.Root defaultValue="visits">
-        <Tabs.List aria-label="Record sections" className="mb-6 flex gap-2 border-b border-line">
+        <Tabs.List
+          aria-label="Record sections"
+          className="-mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-line px-4 [scrollbar-width:none] sm:mx-0 sm:gap-2 sm:px-0"
+        >
           {[
             ['visits', 'Visits'],
             ['medications', 'Medications'],
@@ -123,7 +126,7 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
             <Tabs.Trigger
               key={value}
               value={value!}
-              className="-mb-px border-b-[3px] border-transparent px-6 pb-4 text-[19px] font-semibold text-muted data-[state=active]:border-brand data-[state=active]:text-brand"
+              className="-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 pt-2 text-[17px] font-semibold text-muted data-[state=active]:border-brand data-[state=active]:text-brand sm:px-6 sm:pb-4 sm:text-[19px]"
             >
               {label}
             </Tabs.Trigger>
@@ -131,7 +134,7 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
         </Tabs.List>
 
         <Tabs.Content value="visits">
-          <Card className="px-9 py-3">
+          <Card className="px-4 py-2 sm:px-9 sm:py-3">
             {data.restricted.includes('visits') ? (
               <Restricted what="Visit notes" />
             ) : (
@@ -148,13 +151,16 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
                 ) : (
                   <ul>
                     {data.visits.map((vis) => (
-                      <li key={vis.id} className="grid grid-cols-[180px_1fr_auto] gap-6 border-b border-line py-7 last:border-0">
-                        <p className="text-[17px] text-muted">{formatDate(vis.date)}</p>
-                        <div>
-                          <p className="text-[19px] font-semibold">
+                      <li
+                        key={vis.id}
+                        className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-b border-line py-5 last:border-0 md:grid-cols-[180px_1fr_auto] md:gap-6 md:py-7"
+                      >
+                        <p className="col-span-2 text-base text-muted md:col-span-1 md:text-[17px]">{formatDate(vis.date)}</p>
+                        <div className="min-w-0">
+                          <p className="text-[17px] font-semibold md:text-[19px]">
                             {vis.title} · {vis.type === 'video' ? 'Video visit' : 'In person'}
                           </p>
-                          <p className="mt-1 text-[17px] text-[#2d3b39]">{vis.notes}</p>
+                          <p className="mt-1 text-base text-[#2d3b39] md:text-[17px]">{vis.notes}</p>
                           <p className="mt-1 text-sm text-muted">{vis.clinician.name}</p>
                         </div>
                         <div>{vis.signedAt ? <Badge tone="mint">Signed</Badge> : <SignButton visitId={vis.id} />}</div>
@@ -168,7 +174,7 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
         </Tabs.Content>
 
         <Tabs.Content value="medications">
-          <Card className="px-9 py-3">
+          <Card className="px-4 py-2 sm:px-9 sm:py-3">
             {data.restricted.includes('medications') ? (
               <Restricted what="Medications" />
             ) : !data.prescriptions?.length ? (
@@ -201,13 +207,28 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
         </Tabs.Content>
 
         <Tabs.Content value="labs">
-          <Card className="px-9 py-6">
+          <Card className="px-4 py-4 sm:px-9 sm:py-6">
             {data.restricted.includes('labs') ? (
               <Restricted what="Lab results" />
             ) : !data.labs?.length ? (
               <EmptyState title="No lab results" />
             ) : (
-              <table className="w-full text-left">
+              <>
+              <ul className="md:hidden" data-testid="record-lab-cards">
+                {data.labs.map((l) => (
+                  <li key={l.id} className="border-b border-line py-4 last:border-0">
+                    <p className="text-base text-muted">{formatDate(l.collectedAt)}</p>
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-[17px] font-semibold">{l.testName}</p>
+                      <FlagBadge flag={l.flag} />
+                    </div>
+                    <p className="text-base tabular-nums">
+                      {l.value} {l.unit} <span className="text-muted">· ref {l.referenceRange}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <table className="hidden w-full text-left md:table">
                 <thead>
                   <tr className="border-b border-line text-[13px] font-semibold uppercase tracking-wider text-muted">
                     <th scope="col" className="pb-3">Test</th>
@@ -233,12 +254,13 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
                   ))}
                 </tbody>
               </table>
+              </>
             )}
           </Card>
         </Tabs.Content>
 
         <Tabs.Content value="documents">
-          <Card className="px-9 py-3">
+          <Card className="px-4 py-2 sm:px-9 sm:py-3">
             {!data.documents.length ? (
               <EmptyState title="No documents" />
             ) : (
@@ -246,7 +268,7 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
                 {data.documents.map((d) => (
                   <li key={d.id} className="flex items-center gap-4 border-b border-line py-5 last:border-0">
                     <FileText className="h-6 w-6 text-brand" aria-hidden />
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <p className="font-semibold">{d.title}</p>
                       <p className="text-sm text-muted">
                         {d.kind} · {d.sizeKb} KB · {formatDate(d.createdAt)}
@@ -281,10 +303,10 @@ function Record({ data, reason }: { data: PatientRecordDTO; reason: string }) {
 
 function Vital({ label, value, unit, note }: { label: string; value: string; unit: string; note?: string }) {
   return (
-    <Card className="px-7 py-6">
-      <p className="text-[17px] text-muted">{label}</p>
+    <Card className="min-w-0 px-4 py-4 sm:px-7 sm:py-6">
+      <p className="text-base text-muted sm:text-[17px]">{label}</p>
       <p className="my-1.5">
-        <span className="text-[38px] font-bold leading-none">{value}</span> <span className="text-[17px] text-muted">{unit}</span>
+        <span className="text-[30px] font-bold leading-none sm:text-[38px]">{value}</span> <span className="text-base text-muted sm:text-[17px]">{unit}</span>
       </p>
       <p className="text-[16px] font-semibold text-deep">{note ?? 'No reading'}</p>
     </Card>
@@ -353,7 +375,7 @@ function VisitNoteDialog({ open, onOpenChange, patientId }: { open: boolean; onO
             {(save.error as Error).message}
           </p>
         )}
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button variant="outline" disabled={!title || !notes || save.isPending} onClick={() => save.mutate(false)}>
             Save draft
           </Button>

@@ -50,7 +50,7 @@ export default function VideoRoomPage() {
     <>
       <Link
         href="/telehealth"
-        className="mb-6 inline-flex items-center gap-2 text-[17px] font-semibold text-brand hover:underline"
+        className="mb-3 inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold text-brand hover:underline md:mb-6"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden /> Back to telehealth
       </Link>
@@ -129,17 +129,18 @@ function Room({ join, appt }: { join: JoinResponseDTO; appt: AppointmentDTO }) {
     <>
       {join.preview && (
         <p
-          className="mb-4 rounded-xl bg-mint-wash px-4 py-3 text-[15px] text-ink"
+          className="mb-4 rounded-xl bg-mint-wash px-4 py-3 text-base sm:text-[15px] text-ink"
           role="note"
           data-testid="preview-notice"
         >
           {PREVIEW_CALL_NOTICE}
         </p>
       )}
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
-        <div className="on-dark relative min-h-[560px] overflow-hidden rounded-2xl bg-gradient-to-b from-deep-2 to-[#071f1d] text-white">
+      {/* Phones: bottom padding keeps content clear of the fixed call controls. */}
+      <div className="grid grid-cols-1 gap-6 max-md:pb-24 xl:grid-cols-[1fr_380px]">
+        <div className="on-dark relative h-[min(64dvh,520px)] min-h-[380px] overflow-hidden rounded-2xl bg-gradient-to-b from-deep-2 to-[#071f1d] text-white md:h-auto md:min-h-[560px]">
           <div
-            className="absolute left-5 top-5 z-10 flex items-center gap-3 rounded-full bg-black/30 px-4 py-2 text-[15px] font-semibold"
+            className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full bg-black/30 px-3 py-2 text-base font-semibold sm:text-[15px] md:left-5 md:top-5 md:gap-3 md:px-4"
             data-testid="call-status"
             aria-live="polite"
           >
@@ -164,11 +165,11 @@ function Room({ join, appt }: { join: JoinResponseDTO; appt: AppointmentDTO }) {
             )}
           />
           {(!hasRemote || !peerVideo) && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-              <span className="flex h-40 w-40 items-center justify-center rounded-full bg-mint text-5xl font-bold text-deep">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 pb-10 text-center max-md:pr-28 md:gap-4 md:pb-24">
+              <span className="flex h-24 w-24 items-center justify-center rounded-full bg-mint text-3xl font-bold text-deep md:h-40 md:w-40 md:text-5xl">
                 {appt.patient.initials}
               </span>
-              <p className="text-3xl font-bold">{join.peerName}</p>
+              <p className="text-2xl font-bold md:text-3xl">{join.peerName}</p>
               <p className="text-white/80">{join.peerDetail}</p>
               {state === 'patient-waiting' && (
                 <Button
@@ -190,7 +191,7 @@ function Room({ join, appt }: { join: JoinResponseDTO; appt: AppointmentDTO }) {
             </div>
           )}
 
-          <div className="absolute bottom-24 right-5 h-44 w-32 overflow-hidden rounded-2xl border-2 border-white bg-[#2f4f4a]">
+          <div className="absolute right-3 top-16 h-32 w-24 overflow-hidden rounded-2xl border-2 border-white bg-[#2f4f4a] md:bottom-24 md:right-5 md:top-auto md:h-44 md:w-32">
             <video
               ref={localRef}
               autoPlay
@@ -201,7 +202,10 @@ function Room({ join, appt }: { join: JoinResponseDTO; appt: AppointmentDTO }) {
             <span className="absolute bottom-2 left-3 text-sm font-semibold">You</span>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-4 bg-black/25 p-4">
+          <div
+            className="flex items-center justify-center gap-3 p-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:bg-deep max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))] md:absolute md:inset-x-0 md:bottom-0 md:gap-4 md:bg-black/25 md:p-4"
+            data-testid="call-controls"
+          >
             <RoundButton
               label={audio ? 'Mute microphone' : 'Unmute microphone'}
               onClick={() => {
@@ -224,7 +228,7 @@ function Room({ join, appt }: { join: JoinResponseDTO; appt: AppointmentDTO }) {
             </RoundButton>
             <Button
               variant="danger"
-              className="h-12 rounded-full px-6"
+              className="h-12 shrink-0 whitespace-nowrap rounded-full px-5 md:px-6"
               disabled={ended}
               onClick={() => session.current?.end()}
             >
@@ -233,7 +237,7 @@ function Room({ join, appt }: { join: JoinResponseDTO; appt: AppointmentDTO }) {
           </div>
         </div>
 
-        <Card className="flex flex-col p-6">
+        <Card className="flex min-w-0 flex-col p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <Avatar initials={appt.patient.initials} />
             <div>
@@ -273,12 +277,12 @@ function Room({ join, appt }: { join: JoinResponseDTO; appt: AppointmentDTO }) {
               onChange={(e) => setDraft(e.target.value)}
               disabled={ended}
               placeholder="Share a note…"
-              className="h-11 flex-1 rounded-xl border border-line px-3 focus:border-brand focus:outline-none"
+              className="h-11 min-w-0 flex-1 rounded-xl border border-line px-3 text-base focus:border-brand focus:outline-none"
             />
             <Button
               type="submit"
               size="sm"
-              className="h-11"
+              className="h-11 w-11 shrink-0 px-0"
               disabled={ended}
               aria-label="Send note"
             >

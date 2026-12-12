@@ -1,10 +1,11 @@
 'use client';
 
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CLINIC_DAY_END_HOUR,
   CLINIC_DAY_START_HOUR,
@@ -23,6 +24,7 @@ import { Button, Card, ErrorState, PageHeader, Skeleton, StatusBadge } from '@/c
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useAppointments, useClinicians } from '@/lib/queries';
+import { PHONE_QUERY, useMediaQuery } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
 
 const HOUR_PX = 116;
@@ -51,8 +53,17 @@ function Schedule() {
   const [booking, setBooking] = useState(false);
   const [rescheduling, setRescheduling] = useState<AppointmentDTO | undefined>();
 
+  const { user } = useAuth();
+  const phone = useMediaQuery(PHONE_QUERY);
   const clinicians = useClinicians();
   const appts = useAppointments({ date: day });
+  // Phones show one clinician column at a time.
+  const [pickedClinician, setPickedClinician] = useState<string | null>(null);
+  const mobileClinician =
+    pickedClinician ??
+    focusClinician ??
+    (clinicians.data?.some((c) => c.id === user?.clinicianId) ? user!.clinicianId! : clinicians.data?.[0]?.id) ??
+    null;
   const setDay = (d: string) => {
     const sp = new URLSearchParams(params.toString());
     sp.set('date', d);
@@ -65,6 +76,11 @@ function Schedule() {
     [appts.data, filter],
   );
   const selected = visible.find((a) => a.id === selectedId) ?? null;
+  // Keep the chosen day chip visible when the day row scrolls sideways on phones.
+  const dayRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    dayRow.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [day]);
   const week = Array.from({ length: 5 }, (_, i) => addDaysYmd(monday, i));
   const weekLabel = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${monday}T12:00:00Z`));
 
@@ -74,7 +90,7 @@ function Schedule() {
         eyebrow={`Week of ${weekLabel}`}
         title="Schedule"
         actions={
-          <div role="group" aria-label="Filter visits" className="flex gap-3">
+          <div role="group" aria-label="Filter visits" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 md:gap-3 md:pb-0">
             {(
               [
                 ['all', 'All visits'],
@@ -87,7 +103,7 @@ function Schedule() {
                 aria-pressed={filter === key}
                 onClick={() => setFilter(key)}
                 className={cn(
-                  'h-14 rounded-full border px-6 text-[17px] font-semibold',
+                  'h-11 shrink-0 whitespace-nowrap rounded-full border px-5 text-base font-semibold md:h-14 md:px-6 md:text-[17px]',
                   filter === key ? 'border-brand bg-brand text-white' : 'border-line bg-white text-ink hover:border-brand',
                 )}
               >
@@ -98,7 +114,12 @@ function Schedule() {
         }
       />
 
-      <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Choose a day">
+      <div
+        ref={dayRow}
+        className="-mx-4 mb-3 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 md:mb-5 md:flex-wrap md:overflow-visible md:pb-0"
+        role="group"
+        aria-label="Choose a day"
+      >
         <Button variant="outline" size="sm" onClick={() => setDay(addDaysYmd(monday, -7))} aria-label="Previous week">
           <ChevronLeft className="h-4 w-4" />
         </Button>
@@ -108,7 +129,7 @@ function Schedule() {
             onClick={() => setDay(d)}
             aria-pressed={d === day}
             className={cn(
-              'h-9 rounded-lg px-3 text-sm font-semibold',
+              'h-11 shrink-0 whitespace-nowrap rounded-lg px-3 text-sm font-semibold lg:h-9',
               d === day ? 'bg-deep text-white' : 'bg-white text-ink ring-1 ring-line hover:ring-brand',
             )}
           >
@@ -126,33 +147,70 @@ function Schedule() {
         )}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
-        <Card className="overflow-x-auto">
+      {clinicians.data && clinicians.data.length > 1 && (
+        <div
+          role="group"
+          aria-label="Choose a clinician"
+          className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 md:hidden"
+          data-testid="clinician-switcher"
+        >
+          {clinicians.data.map((c) => (
+            <button
+              key={c.id}
+              aria-pressed={c.id === mobileClinician}
+              onClick={() => {
+                setPickedClinician(c.id);
+                setSelectedId(null);
+              }}
+              className={cn(
+                'h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-base font-semibold',
+                c.id === mobileClinician ? 'border-deep bg-deep text-white' : 'border-line bg-white text-ink',
+              )}
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
+        <Card className="min-w-0 overflow-x-auto">
           {appts.isError || clinicians.isError ? (
             <ErrorState error={appts.error ?? clinicians.error} onRetry={() => void appts.refetch()} />
           ) : !clinicians.data ? (
             <Skeleton className="m-4 h-[600px]" />
           ) : (
-            <div className="min-w-[760px]">
-              <div className="grid border-b border-line" style={{ gridTemplateColumns: `96px repeat(${clinicians.data.length}, 1fr)` }}>
+            <div className="md:min-w-[760px]" style={{ ['--sched-cols' as string]: `96px repeat(${clinicians.data.length}, 1fr)` }}>
+              <div className="grid grid-cols-[64px_1fr] border-b border-line md:[grid-template-columns:var(--sched-cols)]">
                 <div />
                 {clinicians.data.map((c) => (
-                  <div key={c.id} className={cn('border-l border-line px-4 py-5', focusClinician === c.id && 'bg-mint-wash')}>
+                  <div
+                    key={c.id}
+                    className={cn(
+                      'border-l border-line px-4 py-4 md:py-5',
+                      focusClinician === c.id && 'md:bg-mint-wash',
+                      c.id !== mobileClinician && 'max-md:hidden',
+                    )}
+                  >
                     <p className="text-[17px] font-semibold leading-snug">{c.name}</p>
-                    <p className="text-[15px] text-muted">{c.specialty}</p>
+                    <p className="text-base sm:text-[15px] text-muted">{c.specialty}</p>
                   </div>
                 ))}
               </div>
-              <div className="relative grid" style={{ gridTemplateColumns: `96px repeat(${clinicians.data.length}, 1fr)`, height: (END - START) * HOUR_PX }}>
+              <div className="relative grid grid-cols-[64px_1fr] md:[grid-template-columns:var(--sched-cols)]" style={{ height: (END - START) * HOUR_PX }}>
                 <div className="relative">
                   {Array.from({ length: END - START }, (_, i) => (
-                    <span key={i} className="absolute right-4 text-[15px] text-muted" style={{ top: i * HOUR_PX + 14 }}>
+                    <span key={i} className="absolute right-2 text-base text-muted sm:text-[15px] md:right-4" style={{ top: i * HOUR_PX + 14 }}>
                       {formatTime(clinicDateTime(day, START + i)).replace(':00', '')}
                     </span>
                   ))}
                 </div>
                 {clinicians.data.map((c) => (
-                  <div key={c.id} className="relative border-l border-line" aria-label={`${c.name} on ${formatDayShort(clinicDateTime(day, 12))}`}>
+                  <div
+                    key={c.id}
+                    className={cn('relative border-l border-line', c.id !== mobileClinician && 'max-md:hidden')}
+                    aria-label={`${c.name} on ${formatDayShort(clinicDateTime(day, 12))}`}
+                  >
                     {Array.from({ length: END - START }, (_, i) => (
                       <button
                         key={i}
@@ -182,12 +240,38 @@ function Schedule() {
           )}
         </Card>
 
-        <SidePanel
-          a={selected}
-          onReschedule={(a) => setRescheduling(a)}
-          onCleared={() => setSelectedId(null)}
-        />
+        {!phone && <SidePanel a={selected} onReschedule={(a) => setRescheduling(a)} onCleared={() => setSelectedId(null)} />}
       </div>
+
+      {/* Phones: the selected appointment opens as a bottom sheet. */}
+      {phone && (
+        <DialogPrimitive.Root open={!!selected} onOpenChange={(o) => !o && setSelectedId(null)}>
+          <DialogPrimitive.Portal>
+            <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-deep/40" />
+            <DialogPrimitive.Content
+              data-testid="appointment-sheet"
+              aria-describedby={undefined}
+              className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-2xl"
+            >
+              <div className="mx-auto mb-2 h-1.5 w-12 rounded-full bg-line" aria-hidden />
+              <div className="flex justify-end">
+                <DialogPrimitive.Close className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-canvas" aria-label="Close details">
+                  <X className="h-5 w-5" aria-hidden />
+                </DialogPrimitive.Close>
+              </div>
+              <SidePanel
+                sheet
+                a={selected}
+                onReschedule={(a) => {
+                  setSelectedId(null);
+                  setRescheduling(a);
+                }}
+                onCleared={() => setSelectedId(null)}
+              />
+            </DialogPrimitive.Content>
+          </DialogPrimitive.Portal>
+        </DialogPrimitive.Root>
+      )}
 
       <NewAppointmentDialog open={booking} onOpenChange={setBooking} preset={preset} />
       <NewAppointmentDialog open={!!rescheduling} onOpenChange={(o) => !o && setRescheduling(undefined)} reschedule={rescheduling} />
@@ -226,7 +310,17 @@ function Block({ a, selected, onSelect }: { a: AppointmentDTO; selected: boolean
   );
 }
 
-function SidePanel({ a, onReschedule, onCleared }: { a: AppointmentDTO | null; onReschedule: (a: AppointmentDTO) => void; onCleared: () => void }) {
+function SidePanel({
+  a,
+  onReschedule,
+  onCleared,
+  sheet,
+}: {
+  a: AppointmentDTO | null;
+  onReschedule: (a: AppointmentDTO) => void;
+  onCleared: () => void;
+  sheet?: boolean;
+}) {
   const { can, user } = useAuth();
   const router = useRouter();
   const qc = useQueryClient();
@@ -238,21 +332,23 @@ function SidePanel({ a, onReschedule, onCleared }: { a: AppointmentDTO | null; o
     },
   });
 
+  const Wrapper = sheet ? 'div' : Card;
+  const Title = sheet ? DialogPrimitive.Title : 'h2';
   return (
-    <Card className="self-start p-8">
-      <p className="text-[15px] font-semibold uppercase tracking-wider text-muted">Selected appointment</p>
+    <Wrapper className={sheet ? '' : 'self-start p-6 lg:p-8'}>
+      <p className="text-base font-semibold uppercase tracking-wider text-muted sm:text-[15px]">Selected appointment</p>
       {!a ? (
         <p className="mt-4 text-[17px] text-muted">Choose an appointment on the grid to see details, check the patient in or reschedule. Click an empty time to book.</p>
       ) : (
         <>
           <div className="mt-3 flex items-start justify-between gap-3">
-            <h2 className="text-[30px] font-bold leading-tight">{a.patient.name}</h2>
+            <Title className="text-[24px] font-bold leading-tight sm:text-[30px]">{a.patient.name}</Title>
             <StatusBadge status={a.status} type={a.type} joined={!!a.patientJoinedAt} />
           </div>
-          <p className="mt-3 text-[19px]">
+          <p className="mt-3 text-[17px] sm:text-[19px]">
             {formatDayShort(a.startsAt)} · {formatTime(a.startsAt)}
           </p>
-          <p className="text-[19px]">
+          <p className="text-[17px] sm:text-[19px]">
             {a.clinician.name} · {a.type === 'video' ? 'Video visit' : 'In-person visit'}
           </p>
           <div className="mt-5 rounded-xl bg-canvas px-5 py-4 text-[17px] leading-relaxed">{a.notes ?? a.reason}</div>
@@ -316,9 +412,9 @@ function SidePanel({ a, onReschedule, onCleared }: { a: AppointmentDTO | null; o
         </>
       )}
       <hr className="my-6 border-line" />
-      <p className="text-[17px] leading-relaxed text-muted">
+      <p className="text-base leading-relaxed text-muted sm:text-[17px]">
         Rescheduling sends the patient a push notification and an SMS. Double-bookings are blocked by the API.
       </p>
-    </Card>
+    </Wrapper>
   );
 }

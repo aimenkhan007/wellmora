@@ -31,9 +31,9 @@ export default function SettingsPage() {
     <>
       <PageHeader eyebrow={PRIVACY_LINE} title="Settings" />
       <div className="space-y-6">
-        <Card className="p-6">
+        <Card className="min-w-0 p-4 sm:p-6">
           <h2 className="text-lg font-semibold">Your account</h2>
-          <p className="mt-1 text-muted">
+          <p className="mt-1 break-words text-muted">
             {user?.name} · {ROLE_LABEL[user!.role]} · {user?.email}
           </p>
           <Button variant="outline" size="sm" className="mt-4" onClick={() => void logout()}>
@@ -43,7 +43,7 @@ export default function SettingsPage() {
         {can('admin') ? (
           <>
             <AuditLog />
-            <div className="grid gap-6 xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
               <Queues />
               <DemoReset />
             </div>
@@ -72,15 +72,15 @@ function AuditLog() {
   const events = q.data?.pages.flatMap((p) => p.events) ?? [];
 
   return (
-    <Card className="p-6">
+    <Card className="min-w-0 p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">Audit log</h2>
           <p className="text-sm text-muted">Every read or change of a record: who, what, when and why.</p>
         </div>
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex w-full items-center gap-2 text-sm sm:w-auto">
           Entity
-          <select value={entity} onChange={(e) => setEntity(e.target.value)} className="h-10 rounded-lg border border-line bg-white px-3">
+          <select value={entity} onChange={(e) => setEntity(e.target.value)} className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-white px-3 text-base sm:flex-none">
             {ENTITIES.map((e) => (
               <option key={e} value={e}>
                 {e || 'All'}
@@ -96,7 +96,35 @@ function AuditLog() {
       ) : !events.length ? (
         <EmptyState title="No events" />
       ) : (
-        <div className="overflow-x-auto">
+        <div>
+          <ul className="divide-y divide-line md:hidden" data-testid="audit-cards">
+            {events.map((e) => (
+              <li key={e.id} className="py-3">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="tabular-nums text-muted">
+                    {formatDate(e.createdAt)} {formatTime(e.createdAt)}
+                  </p>
+                  <Badge tone={e.action === 'denied' ? 'red' : e.action === 'read' ? 'gray' : 'teal'} className="text-xs">
+                    {e.action}
+                  </Badge>
+                </div>
+                <p>
+                  {e.user ? (
+                    <>
+                      {e.user.name} <span className="text-muted">· {ROLE_LABEL[e.user.role]}</span>
+                    </>
+                  ) : (
+                    <span className="text-muted">System</span>
+                  )}
+                </p>
+                <p className="text-muted">
+                  {e.entity} · <span className="break-all font-mono text-xs">{e.entityId}</span>
+                </p>
+                {e.reason && <p>Reason: {e.reason}</p>}
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-sm" data-testid="audit-table">
             <thead>
               <tr className="border-b border-line text-xs font-semibold uppercase tracking-wider text-muted">
@@ -137,6 +165,7 @@ function AuditLog() {
               ))}
             </tbody>
           </table>
+          </div>
           {q.hasNextPage && (
             <Button variant="outline" size="sm" className="mt-4" onClick={() => void q.fetchNextPage()} disabled={q.isFetchingNextPage}>
               Load more
@@ -151,7 +180,7 @@ function AuditLog() {
 function Queues() {
   const q = useQuery({ queryKey: ['queues'], queryFn: () => api<QueueHealth>('/admin/queues'), refetchInterval: 10_000 });
   return (
-    <Card className="p-6">
+    <Card className="min-w-0 p-4 sm:p-6">
       <h2 className="text-lg font-semibold">Queue health</h2>
       {q.isError ? (
         <ErrorState error={q.error} />
@@ -162,6 +191,7 @@ function Queues() {
           <p className="mb-3 text-sm text-muted">
             Backend: {q.data.backend} · Cache: {q.data.cache} · Live video rooms: {q.data.liveVideoRooms}
           </p>
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-line text-xs uppercase text-muted">
@@ -184,7 +214,8 @@ function Queues() {
               ))}
             </tbody>
           </table>
-          <ul className="mt-3 space-y-1 text-sm text-muted">
+          </div>
+          <ul className="mt-3 space-y-1 break-words text-sm text-muted">
             {q.data.repeatable.map((r) => (
               <li key={r.name}>
                 {r.name}: <code>{r.pattern}</code> {r.next && `· next ${formatDate(r.next)} ${formatTime(r.next)}`}
@@ -205,7 +236,7 @@ function DemoReset() {
     onSuccess: () => setTimeout(() => void logout(), 1500),
   });
   return (
-    <Card className="p-6">
+    <Card className="min-w-0 p-4 sm:p-6">
       <h2 className="text-lg font-semibold">Reset demo</h2>
       <p className="mt-1 text-sm text-muted">Wipes every table and reseeds the fictional clinic for today. Everyone is signed out.</p>
       {reset.isSuccess ? (
@@ -223,7 +254,7 @@ function DemoReset() {
         </p>
       )}
       <Dialog open={open} onOpenChange={setOpen} title="Reset the demo?" description="All changes are lost and every session ends.">
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button variant="outline" onClick={() => setOpen(false)}>
             Keep data
           </Button>
@@ -246,7 +277,7 @@ function DemoReset() {
 function Notifications() {
   const q = useQuery({ queryKey: ['notifications'], queryFn: () => api<{ notifications: NotificationRow[] }>('/admin/notifications').then((r) => r.notifications) });
   return (
-    <Card className="p-6">
+    <Card className="min-w-0 p-4 sm:p-6">
       <h2 className="text-lg font-semibold">SMS and push log</h2>
       <p className="mb-3 text-sm text-muted">SMS is never sent in this demo. The text is written here instead.</p>
       {!q.data ? (
@@ -264,7 +295,7 @@ function Notifications() {
                 {n.channel} · {n.status}
               </Badge>
               <span className="text-muted">{n.to}</span>
-              <span className="min-w-[200px] flex-1">{n.body}</span>
+              <span className="min-w-0 flex-1 basis-full sm:basis-[200px]">{n.body}</span>
             </li>
           ))}
         </ul>

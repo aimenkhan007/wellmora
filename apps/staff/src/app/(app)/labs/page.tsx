@@ -34,7 +34,7 @@ export default function LabsPage() {
         title="Lab & imaging"
         actions={
           clinical && (
-            <div role="group" aria-label="Show" className="flex gap-2">
+            <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
               {(
                 [
                   ['false', 'Needs review'],
@@ -54,7 +54,7 @@ export default function LabsPage() {
           )
         }
       />
-      <Card className="p-6">
+      <Card className="p-4 sm:p-6">
         {!clinical ? (
           <EmptyState title="Lab results are limited to clinicians" detail="Front desk accounts cannot open results. The API enforces this." />
         ) : labs.isError ? (
@@ -64,7 +64,37 @@ export default function LabsPage() {
         ) : !labs.data?.length ? (
           <EmptyState title={reviewed === 'false' ? 'Nothing waiting for review' : 'No reviewed abnormal results'} />
         ) : (
-          <table className="w-full text-left">
+          <>
+          <ul className="divide-y divide-line md:hidden" data-testid="lab-cards">
+            {labs.data.map((l) => (
+              <li key={l.id} className="py-4 first:pt-0 last:pb-0">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <Link href={`/patients/${l.patient!.id}`} className="inline-flex min-h-11 items-center text-[17px] font-semibold text-brand hover:underline">
+                      {l.patient!.name}
+                    </Link>
+                    <p className="text-sm text-muted">MRN {l.patient!.mrn}</p>
+                  </div>
+                  <span className="shrink-0 pt-2.5">
+                    <FlagBadge flag={l.flag} />
+                  </span>
+                </div>
+                <p className="mt-2 font-semibold">{l.testName}</p>
+                <p className="tabular-nums">
+                  {l.value} {l.unit} <span className="text-muted">· ref {l.referenceRange}</span>
+                </p>
+                <p className="text-sm text-muted">
+                  Collected {formatDate(l.collectedAt)} {formatTime(l.collectedAt)}
+                </p>
+                {!l.reviewedAt && (
+                  <Button variant="outline" className="mt-3 w-full" disabled={review.isPending} onClick={() => review.mutate(l.id)}>
+                    Mark reviewed
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+          <table className="hidden w-full text-left md:table">
             <thead>
               <tr className="border-b border-line text-[13px] font-semibold uppercase tracking-wider text-muted">
                 <th scope="col" className="px-3 pb-3">Patient</th>
@@ -107,6 +137,7 @@ export default function LabsPage() {
               ))}
             </tbody>
           </table>
+          </>
         )}
       </Card>
     </>
