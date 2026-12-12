@@ -28,14 +28,14 @@ export default function Doctors({ initial, apiUrl, appUrl }: Props) {
 
   return (
     <div>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by specialty">
+      <div class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Filter by specialty">
         {specialties.map((s) => (
           <button
             key={s}
             type="button"
             aria-pressed={filter === s}
             onClick={() => setFilter(s)}
-            class={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            class={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition ${
               filter === s ? 'border-teal bg-teal text-white' : 'border-line bg-white text-ink hover:border-teal'
             }`}
           >
@@ -46,9 +46,9 @@ export default function Doctors({ initial, apiUrl, appUrl }: Props) {
       <p class="sr-only" aria-live="polite">
         {shown.length} clinician{shown.length === 1 ? '' : 's'} shown
       </p>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {shown.map((c) => (
-          <li key={c.id} class="rounded-2xl border border-line bg-white p-6">
+          <li key={c.id} class="rounded-2xl border border-line bg-white p-5 md:p-6">
             <div class="flex h-14 w-14 items-center justify-center rounded-full bg-teal text-lg font-bold text-white" aria-hidden="true">
               {c.initials}
             </div>
@@ -62,7 +62,7 @@ export default function Doctors({ initial, apiUrl, appUrl }: Props) {
             </p>
             <a
               href={`${appUrl}/book`}
-              class="mt-5 block rounded-xl border-2 border-teal px-4 py-2.5 text-center text-sm font-semibold text-teal hover:bg-mint-soft"
+              class="mt-5 flex min-h-11 items-center justify-center rounded-xl border-2 border-teal px-4 text-center text-sm font-semibold text-teal hover:bg-mint-soft"
             >
               Book with Dr. {c.name.split(' ').slice(-1)[0]}
             </a>

@@ -19,6 +19,18 @@ html {
 body {
   @apply bg-white font-sans text-ink antialiased;
 }
+/* Phones: body text never drops below 16px. Tailwind's text-sm maps to 16px here; text-xs stays for small labels. */
+@media (max-width: 639.98px) {
+  :root {
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.5;
+  }
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-teal);
   outline-offset: 2px;

@@ -30,7 +30,7 @@ export default function NextOpening({ apiUrl, appUrl }: { apiUrl: string; appUrl
       <p class="mt-4 rounded-xl bg-white/10 p-3 text-sm leading-relaxed" aria-live="polite">
         {text}
       </p>
-      <a href={`${appUrl}/book`} class="mt-3 block rounded-xl bg-mint py-3 text-center font-semibold text-deep hover:bg-mint/90">
+      <a href={`${appUrl}/book`} class="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-mint text-center font-semibold text-deep hover:bg-mint/90">
         Reserve this slot
       </a>
     </div>
