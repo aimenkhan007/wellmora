@@ -28,7 +28,7 @@ export default function Messages() {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
         <View style={{ paddingHorizontal: 20, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
           <ScreenHeader title="Messages" back={false} />
           <Text style={{ color: colors.muted, marginBottom: 8 }}>Your care team usually replies within one working day. For emergencies call your local emergency number.</Text>

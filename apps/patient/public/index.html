@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover exposes the safe-area insets; resizes-content keeps inputs above the on-screen keyboard. Pinch zoom stays available. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#F3F8F7" />
+    <title>Wellmora</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+        margin: 0;
+        background: #f3f8f7;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+        overflow: hidden;
+      }
+      /* Wide screens: show the app inside a 390px phone-shaped frame instead of stretching it. */
+      @media (min-width: 600.02px) {
+        body {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: radial-gradient(circle at 30% 20%, #e6faf6, #d5e4e1);
+        }
+        #root {
+          flex: none;
+          position: relative;
+          width: 390px;
+          height: min(844px, calc(100dvh - 48px));
+          border: 10px solid #0b3b38;
+          border-radius: 48px;
+          box-shadow: 0 30px 80px rgba(11, 59, 56, 0.25);
+          background: #f3f8f7;
+          /* Makes position: fixed children (modals, toasts) stay inside the frame. */
+          transform: translateZ(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

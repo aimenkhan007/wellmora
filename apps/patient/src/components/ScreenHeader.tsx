@@ -6,12 +6,13 @@ import { colors } from '../theme';
 
 export function ScreenHeader({ title, back = true }: { title: string; back?: boolean }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingTop: 8, paddingBottom: 12 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingTop: 4, paddingBottom: 8 }}>
       {back ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Back"
-          hitSlop={12}
+          hitSlop={4}
+          style={{ width: 44, height: 44, marginLeft: -10, alignItems: 'center', justifyContent: 'center', borderRadius: 22 }}
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
         >
           <Ionicons name="arrow-back" size={24} color={colors.ink} />

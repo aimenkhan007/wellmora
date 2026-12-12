@@ -180,6 +180,7 @@ export default function VideoVisit() {
                 gap: 6,
                 backgroundColor: 'rgba(0,0,0,0.25)',
                 borderRadius: 999,
+                minHeight: 44,
                 paddingHorizontal: 16,
                 paddingVertical: 10,
               }}
@@ -209,7 +210,7 @@ export default function VideoVisit() {
                   backgroundColor: live ? '#F87171' : state === 'error' ? '#FBBF24' : colors.mint,
                 }}
               />
-              <Text weight="semibold" style={{ color: '#fff', fontSize: 15 }} testID="video-status">
+              <Text weight="semibold" style={{ color: '#fff', fontSize: 16 }} testID="video-status">
                 {STATUS[state]}
                 {live && liveSince
                   ? ` · ${mmss(Math.max(0, Math.floor((now - liveSince) / 1000)))}`
@@ -396,7 +397,7 @@ export default function VideoVisit() {
               onPress={leave}
               testID="end-visit"
             />
-            <Text style={{ color: 'rgba(255,255,255,0.6)', textAlign: 'center', fontSize: 13 }}>
+            <Text style={{ color: 'rgba(255,255,255,0.75)', textAlign: 'center', fontSize: 16 }}>
               Video is peer to peer where possible and is not recorded by Wellmora.
             </Text>
             <DemoBanner dark />

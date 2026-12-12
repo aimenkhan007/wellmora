@@ -78,7 +78,7 @@ export default function Visits() {
   const past = (q.data ?? []).filter((a) => !upcoming.includes(a)).reverse();
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 12, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 32, gap: 12, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
         <ScreenHeader title="Visits" back={false} />
         <Button title="Book a visit" onPress={() => router.push('/book')} />
         {q.isLoading ? <Loading /> : null}

@@ -6,7 +6,7 @@ import { colors, font, radius } from '../theme';
 type Weight = 'regular' | 'medium' | 'semibold' | 'bold';
 
 export function Text({ weight = 'regular', style, ...p }: TextProps & { weight?: Weight }) {
-  return <RNText {...p} style={[{ fontFamily: font[weight], color: colors.ink, fontSize: 15 }, style]} />;
+  return <RNText {...p} style={[{ fontFamily: font[weight], color: colors.ink, fontSize: 16 }, style]} />;
 }
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
@@ -118,7 +118,7 @@ export function Empty({ title, detail }: { title: string; detail?: string }) {
 
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <Text weight="semibold" accessibilityRole="header" style={{ color: '#2F4A46', fontSize: 15, marginTop: 8 }}>
+    <Text weight="semibold" accessibilityRole="header" style={{ color: '#2F4A46', fontSize: 16, marginTop: 8 }}>
       {children}
     </Text>
   );

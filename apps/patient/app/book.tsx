@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -62,7 +62,7 @@ function ClinicianRow({ c, selected, onPress }: { c: PublicClinicianDTO; selecte
         <Text weight="semibold" style={{ fontSize: 16 }}>
           {c.name}
         </Text>
-        <Text style={{ color: colors.muted, fontSize: 14 }}>
+        <Text style={{ color: colors.muted, fontSize: 16 }}>
           {c.specialty} · {openingLabel(c.nextVideoOpening)}
         </Text>
       </View>
@@ -146,7 +146,13 @@ export default function Book() {
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 12, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+      {/* Keeps the reason field and the confirm button above the keyboard. */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
+      <ScrollView
+        contentContainerStyle={{ padding: 20, gap: 12, maxWidth: 560, width: '100%', alignSelf: 'center' }}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
         <ScreenHeader title={existing ? 'Change visit' : 'Book a visit'} />
 
         {!existing ? (
@@ -157,7 +163,7 @@ export default function Book() {
                 accessibilityRole="tab"
                 aria-selected={type === t}
                 onPress={() => setType(t)}
-                style={{ flex: 1, paddingVertical: 12, borderRadius: radius.sm, backgroundColor: type === t ? '#fff' : 'transparent', alignItems: 'center' }}
+                style={{ flex: 1, minHeight: 44, justifyContent: 'center', paddingVertical: 12, borderRadius: radius.sm, backgroundColor: type === t ? '#fff' : 'transparent', alignItems: 'center' }}
               >
                 <Text weight="semibold" style={{ color: type === t ? colors.deepTeal : colors.muted, fontSize: 16 }}>
                   {t === 'video' ? 'Video visit' : 'In person'}
@@ -193,6 +199,9 @@ export default function Book() {
                 accessibilityLabel={formatDayShort(noon)}
                 onPress={() => setDate(d)}
                 style={{
+                  minWidth: 52,
+                  minHeight: 44,
+                  justifyContent: 'center',
                   paddingHorizontal: 14,
                   paddingVertical: 8,
                   borderRadius: 999,
@@ -277,6 +286,7 @@ export default function Book() {
           <DemoBanner />
         </View>
       </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

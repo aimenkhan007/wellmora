@@ -68,7 +68,7 @@ export default function Login() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
         <ScrollView contentContainerStyle={{ padding: 20, gap: 18, maxWidth: 480, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
           <View style={{ alignItems: 'center', gap: 8, marginTop: 24 }}>
             <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: colors.teal, alignItems: 'center', justifyContent: 'center' }}>
@@ -89,7 +89,7 @@ export default function Login() {
                 accessibilityRole="tab"
                 aria-selected={mode === m}
                 onPress={() => setMode(m)}
-                style={{ flex: 1, paddingVertical: 10, borderRadius: radius.sm, backgroundColor: mode === m ? '#fff' : 'transparent', alignItems: 'center' }}
+                style={{ flex: 1, minHeight: 44, justifyContent: 'center', paddingVertical: 10, borderRadius: radius.sm, backgroundColor: mode === m ? '#fff' : 'transparent', alignItems: 'center' }}
               >
                 <Text weight="semibold" style={{ color: mode === m ? colors.deepTeal : colors.muted }}>
                   {m === 'in' ? 'Sign in' : 'Create account'}

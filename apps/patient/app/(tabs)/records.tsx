@@ -139,7 +139,7 @@ export default function Records() {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 12, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 32, gap: 12, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
         <ScreenHeader title="Records" back={false} />
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: colors.segment, borderRadius: radius.md, padding: 4 }}>
           {TABS.map((t) => (
@@ -148,7 +148,7 @@ export default function Records() {
               accessibilityRole="tab"
               aria-selected={tab === t.id}
               onPress={() => setTab(t.id)}
-              style={{ flex: 1, paddingVertical: 10, borderRadius: radius.sm, backgroundColor: tab === t.id ? '#fff' : 'transparent', alignItems: 'center' }}
+              style={{ flex: 1, minHeight: 44, justifyContent: 'center', paddingVertical: 10, borderRadius: radius.sm, backgroundColor: tab === t.id ? '#fff' : 'transparent', alignItems: 'center' }}
             >
               <Text weight="semibold" style={{ color: tab === t.id ? colors.deepTeal : colors.muted }}>
                 {t.label}

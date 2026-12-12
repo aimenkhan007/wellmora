@@ -22,7 +22,7 @@ function NextVisitCard({ appt }: { appt: AppointmentDTO }) {
       <Text weight="bold" style={{ color: '#fff', fontSize: 22 }}>
         {appt.reason}
       </Text>
-      <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 15 }}>
+      <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 16 }}>
         {appt.clinician.name} · {formatTime(appt.startsAt)} · {minutes} min{appt.type === 'in_person' ? ' · In person' : ''}
       </Text>
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
@@ -105,7 +105,7 @@ function Medications() {
             aria-checked={done}
             accessibilityLabel={`${m.drug} ${m.dose}, ${SLOT_LABEL[m.slot] ?? m.slot}`}
             onPress={() => toggle.mutate({ prescriptionId: m.prescriptionId, slot: m.slot, taken: !done })}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 48 }}
           >
             <View
               style={{
@@ -140,10 +140,10 @@ export default function Home() {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 14, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 32, gap: 14, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
           <View>
-            <Text style={{ color: colors.muted, fontSize: 15 }}>{formatDayLong(new Date())}</Text>
+            <Text style={{ color: colors.muted, fontSize: 16 }}>{formatDayLong(new Date())}</Text>
             <Text weight="bold" accessibilityRole="header" style={{ fontSize: 30 }}>
               Hi, {firstName}
             </Text>
