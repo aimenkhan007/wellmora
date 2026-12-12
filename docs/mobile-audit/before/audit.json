@@ -1,0 +1,2005 @@
+[
+ {
+  "app": "staff",
+  "page": "login",
+  "vp": "360",
+  "file": "staff-login-360.png",
+  "vw": 435,
+  "scrollWidth": 435,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "p.truncate.text-sm.text-muted \"Admin · admin@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Front desk · frontdesk@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Doctor · dr.siddiqui@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Doctor · dr.raman@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Doctor · dr.hoffmann@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Doctor · dr.abbas@wellmora.demo\""
+  ],
+  "smallTargets": 6,
+  "smallExamples": [
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as admin\" 127x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as front desk\" 127x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as doctor\" 120x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as doctor\" 123x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as doctor\" 117x36"
+  ],
+  "smallText": {
+   "12": 2,
+   "14": 17,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "today",
+  "vp": "360",
+  "file": "staff-today-360.png",
+  "vw": 966,
+  "scrollWidth": 966,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.inline-flex.items-center.gap-1.5.text-[17px] \"Open schedule\" 146x26",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Check in\" 67x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 9,
+   "15": 47
+  },
+  "tables": [
+   {
+    "width": 580,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "schedule",
+  "vp": "360",
+  "file": "staff-schedule-360.png",
+  "vw": 642,
+  "scrollWidth": 642,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "span.truncate.text-[14px].text-[#2d3b39] \"8:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"9:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"10:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"11:30 AM · in-person\"",
+   "span.truncate.text-[16px].font-semibold.text-ink \"Arjun Whitcombe\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"12:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"1:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"2:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"3:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"4:00 PM · in-person\""
+  ],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Previous week\" 42x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Mon, Dec 7\" 56x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Tue, Dec 8\" 51x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Wed, Dec 9\" 58x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Thu, Dec 10\" 52x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Fri, Dec 11\" 50x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Next week\" 42x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 48,
+   "15": 16
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "patients",
+  "vp": "360",
+  "file": "staff-patients-360.png",
+  "vw": 451,
+  "scrollWidth": 451,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 5,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "input.h-11.w-full.rounded-xl.border \"Filter by name or MRN…\" 34x44",
+   "a.font-semibold.text-brand.hover:underline \"Aisha Khan\" 43x45",
+   "a.font-semibold.text-brand.hover:underline \"Grace Liu\" 74x21"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 5,
+   "14": 3,
+   "15": 1
+  },
+  "tables": [
+   {
+    "width": 425,
+    "scroll": true,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "labs",
+  "vp": "360",
+  "file": "staff-labs-360.png",
+  "vw": 1036,
+  "scrollWidth": 1036,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 7,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Mark reviewed\" 87x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 12,
+   "14": 13,
+   "15": 1
+  },
+  "tables": [
+   {
+    "width": 691,
+    "scroll": true,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "pharmacy",
+  "vp": "360",
+  "file": "staff-pharmacy-360.png",
+  "vw": 585,
+  "scrollWidth": 585,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 8,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.font-semibold.text-brand.hover:underline \"Elena Petrova\" 91x18",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Deny\" 61x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Approve\" 81x36",
+   "a.font-semibold.text-brand.hover:underline \"Sam Whitfield\" 94x18"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 2,
+   "14": 13,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "telehealth",
+  "vp": "360",
+  "file": "staff-telehealth-360.png",
+  "vw": 545,
+  "scrollWidth": 545,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 42,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "billing",
+  "vp": "360",
+  "file": "staff-billing-360.png",
+  "vw": 415,
+  "scrollWidth": 415,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 4,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "reports",
+  "vp": "360",
+  "file": "staff-reports-360.png",
+  "vw": 571,
+  "scrollWidth": 571,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 16,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "settings",
+  "vp": "360",
+  "file": "staff-settings-360.png",
+  "vw": 625,
+  "scrollWidth": 625,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"cmxk8eq800002l6086h206rvj\"",
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"fe3c9194-d1d6-4d78-9653-c062a4bc37b8\"",
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"cmxk8eq8k000el608gfbdhhcu\""
+  ],
+  "smallTargets": 4,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign out\" 55x36",
+   "select.h-10.rounded-lg.border.border-line \"All patient visit prescription lab_resul\" 127x40"
+  ],
+  "smallText": {
+   "12": 34,
+   "14": 61,
+   "15": 2
+  },
+  "tables": [
+   {
+    "width": 674,
+    "scroll": true,
+    "wider": true
+   },
+   {
+    "width": 255,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "schedule-selected",
+  "vp": "360",
+  "file": "staff-schedule-selected-360.png",
+  "vw": 642,
+  "scrollWidth": 642,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "span.truncate.text-[14px].text-[#2d3b39] \"8:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"9:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"10:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"11:30 AM · in-person\"",
+   "span.truncate.text-[16px].font-semibold.text-ink \"Arjun Whitcombe\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"12:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"1:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"2:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"3:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"4:00 PM · in-person\""
+  ],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Previous week\" 42x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Mon, Dec 7\" 56x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Tue, Dec 8\" 51x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Wed, Dec 9\" 58x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Thu, Dec 10\" 52x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Fri, Dec 11\" 50x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Next week\" 42x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 1,
+   "14": 48,
+   "15": 18
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "record-reason",
+  "vp": "360",
+  "file": "staff-record-reason-360.png",
+  "vw": 410,
+  "scrollWidth": 410,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.rounded-lg.p-1.text-muted.hover:bg-canvas \"Close\" 28x28",
+   "input.accent-brand 13x13"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 4,
+   "15": 2
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "record",
+  "vp": "360",
+  "file": "staff-record-360.png",
+  "vw": 869,
+  "scrollWidth": 869,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 3,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Write visit note\" 63x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 4,
+   "14": 8
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "new-appointment",
+  "vp": "360",
+  "file": "staff-new-appointment-360.png",
+  "vw": 966,
+  "scrollWidth": 966,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.inline-flex.items-center.gap-1.5.text-[17px] \"Open schedule\" 146x26",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Check in\" 67x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 9,
+   "15": 47
+  },
+  "tables": [
+   {
+    "width": 580,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "video-room",
+  "vp": "360",
+  "file": "staff-video-room-360.png",
+  "vw": 612,
+  "scrollWidth": 612,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 3,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Send note\" 40x44"
+  ],
+  "smallText": {
+   "12": 2,
+   "14": 7,
+   "15": 3
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "login",
+  "vp": "360",
+  "file": "patient-login-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Sign in\" 156x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Create account\" 156x40"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 1,
+   "14": 2,
+   "15": 5
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "home",
+  "vp": "360",
+  "file": "patient-home-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Metformin 500 mg Morning · due 8:00 AM\" 282x41",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Metformin 500 mg Evening · due 7:00 PM\" 282x41"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "13": 1,
+   "15": 5
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "visits",
+  "vp": "360",
+  "file": "patient-visits-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 0,
+  "smallExamples": [],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "15": 7,
+   "15.84": 2
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "records",
+  "vp": "360",
+  "file": "patient-records-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 3,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Visit notes\" 104x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Labs\" 104x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Medicines\" 104x40"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "15": 11
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "messages",
+  "vp": "360",
+  "file": "patient-messages-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 0,
+  "smallExamples": [],
+  "smallText": {
+   "11": 1,
+   "12": 7,
+   "13": 2,
+   "15": 4
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "book",
+  "vp": "360",
+  "file": "patient-book-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 1,
+  "smallExamples": [
+   "button.css-g5y9jx.r-1loqt21.r-1otgn73 \"\" 24x26"
+  ],
+  "smallText": {
+   "11": 1,
+   "13": 10,
+   "14": 4,
+   "15": 14
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "video",
+  "vp": "360",
+  "file": "patient-video-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 1,
+  "smallExamples": [
+   "button.css-g5y9jx.r-1loqt21.r-1otgn73 \" Home\" 101x41"
+  ],
+  "smallText": {
+   "11": 1,
+   "13": 1,
+   "14": 1,
+   "15": 4
+  },
+  "tables": []
+ },
+ {
+  "app": "site",
+  "page": "home",
+  "vp": "360",
+  "file": "site-home-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 8,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:fixed.focus:left-4 \"Skip to content\" 1x1",
+   "a.flex.items-center.gap-2.text-xl \"Wellmora\" 129x32",
+   "a.rounded-xl.bg-teal.px-4.py-2.5 \"Book a visit\" 109x40",
+   "button.rounded-full.border.px-4.py-2 \"All\" 51x38",
+   "button.rounded-full.border.px-4.py-2 \"Cardiology\" 107x38",
+   "button.rounded-full.border.px-4.py-2 \"Dermatology\" 121x38",
+   "button.rounded-full.border.px-4.py-2 \"Internal medicine\" 152x38",
+   "button.rounded-full.border.px-4.py-2 \"Pediatrics\" 102x38"
+  ],
+  "smallText": {
+   "12": 7,
+   "14": 37
+  },
+  "tables": []
+ },
+ {
+  "app": "site",
+  "page": "404",
+  "vp": "360",
+  "file": "site-404-360.png",
+  "vw": 360,
+  "scrollWidth": 360,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 1,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:fixed.focus:left-4 \"Skip to content\" 1x1"
+  ],
+  "smallText": {
+   "14": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "login",
+  "vp": "390",
+  "file": "staff-login-390.png",
+  "vw": 435,
+  "scrollWidth": 435,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "p.truncate.text-sm.text-muted \"Admin · admin@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Front desk · frontdesk@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Doctor · dr.siddiqui@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Doctor · dr.raman@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Doctor · dr.hoffmann@wellmora.demo\"",
+   "p.truncate.text-sm.text-muted \"Doctor · dr.abbas@wellmora.demo\""
+  ],
+  "smallTargets": 6,
+  "smallExamples": [
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as admin\" 127x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as front desk\" 127x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as doctor\" 120x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as doctor\" 123x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as doctor\" 117x36"
+  ],
+  "smallText": {
+   "12": 2,
+   "14": 17,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "today",
+  "vp": "390",
+  "file": "staff-today-390.png",
+  "vw": 967,
+  "scrollWidth": 967,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.inline-flex.items-center.gap-1.5.text-[17px] \"Open schedule\" 146x26",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Check in\" 67x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 9,
+   "15": 47
+  },
+  "tables": [
+   {
+    "width": 580,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "schedule",
+  "vp": "390",
+  "file": "staff-schedule-390.png",
+  "vw": 642,
+  "scrollWidth": 642,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "span.truncate.text-[14px].text-[#2d3b39] \"8:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"9:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"10:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"11:30 AM · in-person\"",
+   "span.truncate.text-[16px].font-semibold.text-ink \"Arjun Whitcombe\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"12:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"1:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"2:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"3:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"4:00 PM · in-person\""
+  ],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Previous week\" 42x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Mon, Dec 7\" 56x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Tue, Dec 8\" 51x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Wed, Dec 9\" 58x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Thu, Dec 10\" 52x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Fri, Dec 11\" 50x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Next week\" 42x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 48,
+   "15": 16
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "patients",
+  "vp": "390",
+  "file": "staff-patients-390.png",
+  "vw": 451,
+  "scrollWidth": 451,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 5,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "input.h-11.w-full.rounded-xl.border \"Filter by name or MRN…\" 34x44",
+   "a.font-semibold.text-brand.hover:underline \"Aisha Khan\" 43x45",
+   "a.font-semibold.text-brand.hover:underline \"Grace Liu\" 74x21"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 5,
+   "14": 3,
+   "15": 1
+  },
+  "tables": [
+   {
+    "width": 425,
+    "scroll": true,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "labs",
+  "vp": "390",
+  "file": "staff-labs-390.png",
+  "vw": 1036,
+  "scrollWidth": 1036,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 7,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Mark reviewed\" 87x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 12,
+   "14": 13,
+   "15": 1
+  },
+  "tables": [
+   {
+    "width": 691,
+    "scroll": true,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "pharmacy",
+  "vp": "390",
+  "file": "staff-pharmacy-390.png",
+  "vw": 585,
+  "scrollWidth": 585,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 8,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.font-semibold.text-brand.hover:underline \"Elena Petrova\" 91x18",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Deny\" 61x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Approve\" 81x36",
+   "a.font-semibold.text-brand.hover:underline \"Sam Whitfield\" 94x18"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 2,
+   "14": 14,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "telehealth",
+  "vp": "390",
+  "file": "staff-telehealth-390.png",
+  "vw": 545,
+  "scrollWidth": 545,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 43,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "billing",
+  "vp": "390",
+  "file": "staff-billing-390.png",
+  "vw": 414,
+  "scrollWidth": 414,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 4,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "reports",
+  "vp": "390",
+  "file": "staff-reports-390.png",
+  "vw": 571,
+  "scrollWidth": 571,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 16,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "settings",
+  "vp": "390",
+  "file": "staff-settings-390.png",
+  "vw": 625,
+  "scrollWidth": 625,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"cmxk8eq800002l6086h206rvj\"",
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"b499ab36-74d2-4f08-b4de-d0e7394c2707\"",
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"fe3c9194-d1d6-4d78-9653-c062a4bc37b8\"",
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"cmxk8eq8k000el608gfbdhhcu\""
+  ],
+  "smallTargets": 4,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign out\" 55x36",
+   "select.h-10.rounded-lg.border.border-line \"All patient visit prescription lab_resul\" 127x40"
+  ],
+  "smallText": {
+   "12": 72,
+   "14": 138,
+   "15": 2
+  },
+  "tables": [
+   {
+    "width": 674,
+    "scroll": true,
+    "wider": true
+   },
+   {
+    "width": 255,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "schedule-selected",
+  "vp": "390",
+  "file": "staff-schedule-selected-390.png",
+  "vw": 642,
+  "scrollWidth": 642,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "span.truncate.text-[14px].text-[#2d3b39] \"8:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"9:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"10:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"11:30 AM · in-person\"",
+   "span.truncate.text-[16px].font-semibold.text-ink \"Arjun Whitcombe\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"12:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"1:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"2:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"3:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"4:00 PM · in-person\""
+  ],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Previous week\" 42x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Mon, Dec 7\" 56x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Tue, Dec 8\" 51x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Wed, Dec 9\" 58x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Thu, Dec 10\" 52x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Fri, Dec 11\" 50x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Next week\" 42x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 1,
+   "14": 48,
+   "15": 18
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "record-reason",
+  "vp": "390",
+  "file": "staff-record-reason-390.png",
+  "vw": 410,
+  "scrollWidth": 410,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.rounded-lg.p-1.text-muted.hover:bg-canvas \"Close\" 28x28",
+   "input.accent-brand 13x13"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 4,
+   "15": 2
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "record",
+  "vp": "390",
+  "file": "staff-record-390.png",
+  "vw": 869,
+  "scrollWidth": 869,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 3,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Write visit note\" 63x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 4,
+   "14": 9,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "new-appointment",
+  "vp": "390",
+  "file": "staff-new-appointment-390.png",
+  "vw": 967,
+  "scrollWidth": 967,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.inline-flex.items-center.gap-1.5.text-[17px] \"Open schedule\" 146x26",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Check in\" 67x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 9,
+   "15": 47
+  },
+  "tables": [
+   {
+    "width": 580,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "video-room",
+  "vp": "390",
+  "file": "staff-video-room-390.png",
+  "vw": 612,
+  "scrollWidth": 612,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 3,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Send note\" 40x44"
+  ],
+  "smallText": {
+   "12": 2,
+   "14": 7,
+   "15": 3
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "login",
+  "vp": "390",
+  "file": "patient-login-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Sign in\" 171x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Create account\" 171x40"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 1,
+   "14": 2,
+   "15": 5
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "home",
+  "vp": "390",
+  "file": "patient-home-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Metformin 500 mg Morning · due 8:00 AM\" 312x41",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Metformin 500 mg Evening · due 7:00 PM\" 312x41"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "13": 1,
+   "15": 5
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "visits",
+  "vp": "390",
+  "file": "patient-visits-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 0,
+  "smallExamples": [],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "15": 7,
+   "15.84": 2
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "records",
+  "vp": "390",
+  "file": "patient-records-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 3,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Visit notes\" 114x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Labs\" 114x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Medicines\" 114x40"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "15": 11
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "messages",
+  "vp": "390",
+  "file": "patient-messages-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 0,
+  "smallExamples": [],
+  "smallText": {
+   "11": 1,
+   "12": 7,
+   "13": 2,
+   "15": 4
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "book",
+  "vp": "390",
+  "file": "patient-book-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 1,
+  "smallExamples": [
+   "button.css-g5y9jx.r-1loqt21.r-1otgn73 \"\" 24x26"
+  ],
+  "smallText": {
+   "11": 1,
+   "13": 10,
+   "14": 4,
+   "15": 14
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "video",
+  "vp": "390",
+  "file": "patient-video-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 1,
+  "smallExamples": [
+   "button.css-g5y9jx.r-1loqt21.r-1otgn73 \" Home\" 101x41"
+  ],
+  "smallText": {
+   "11": 1,
+   "13": 1,
+   "14": 1,
+   "15": 4
+  },
+  "tables": []
+ },
+ {
+  "app": "site",
+  "page": "home",
+  "vp": "390",
+  "file": "site-home-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 8,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:fixed.focus:left-4 \"Skip to content\" 1x1",
+   "a.flex.items-center.gap-2.text-xl \"Wellmora\" 129x32",
+   "a.rounded-xl.bg-teal.px-4.py-2.5 \"Book a visit\" 109x40",
+   "button.rounded-full.border.px-4.py-2 \"All\" 51x38",
+   "button.rounded-full.border.px-4.py-2 \"Cardiology\" 107x38",
+   "button.rounded-full.border.px-4.py-2 \"Dermatology\" 121x38",
+   "button.rounded-full.border.px-4.py-2 \"Internal medicine\" 152x38",
+   "button.rounded-full.border.px-4.py-2 \"Pediatrics\" 102x38"
+  ],
+  "smallText": {
+   "12": 7,
+   "14": 37
+  },
+  "tables": []
+ },
+ {
+  "app": "site",
+  "page": "404",
+  "vp": "390",
+  "file": "site-404-390.png",
+  "vw": 390,
+  "scrollWidth": 390,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:fixed.focus:left-4 \"Skip to content\" 1x1",
+   "a.font-semibold.text-teal.underline \"Back to Wellmora\" 135x21"
+  ],
+  "smallText": {
+   "14": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "login",
+  "vp": "768",
+  "file": "staff-login-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "p.truncate.text-sm.text-muted \"Front desk · frontdesk@wellmora.demo\""
+  ],
+  "smallTargets": 6,
+  "smallExamples": [
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as admin\" 135x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as front desk\" 154x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign in as doctor\" 138x36"
+  ],
+  "smallText": {
+   "12": 2,
+   "14": 17,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "today",
+  "vp": "768",
+  "file": "staff-today-768.png",
+  "vw": 966,
+  "scrollWidth": 966,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.inline-flex.items-center.gap-1.5.text-[17px] \"Open schedule\" 146x26",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Check in\" 67x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 9,
+   "15": 51
+  },
+  "tables": [
+   {
+    "width": 580,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "schedule",
+  "vp": "768",
+  "file": "staff-schedule-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "span.truncate.text-[14px].text-[#2d3b39] \"8:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"9:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"10:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"11:30 AM · in-person\"",
+   "span.truncate.text-[16px].font-semibold.text-ink \"Arjun Whitcombe\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"12:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"1:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"2:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"3:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"4:00 PM · in-person\""
+  ],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Previous week\" 42x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Mon, Dec 7\" 97x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Tue, Dec 8\" 94x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Wed, Dec 9\" 100x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Thu, Dec 10\" 100x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Fri, Dec 11\" 87x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Next week\" 42x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 48,
+   "15": 16
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "patients",
+  "vp": "768",
+  "file": "staff-patients-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 4,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.font-semibold.text-brand.hover:underline \"Aisha Khan\" 43x45",
+   "a.font-semibold.text-brand.hover:underline \"Grace Liu\" 74x21"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 5,
+   "14": 4,
+   "15": 1
+  },
+  "tables": [
+   {
+    "width": 425,
+    "scroll": true,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "labs",
+  "vp": "768",
+  "file": "staff-labs-768.png",
+  "vw": 1036,
+  "scrollWidth": 1036,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 7,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Mark reviewed\" 87x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 12,
+   "14": 13,
+   "15": 1
+  },
+  "tables": [
+   {
+    "width": 691,
+    "scroll": true,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "pharmacy",
+  "vp": "768",
+  "file": "staff-pharmacy-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 8,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.font-semibold.text-brand.hover:underline \"Elena Petrova\" 91x18",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Deny\" 61x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Approve\" 81x36",
+   "a.font-semibold.text-brand.hover:underline \"Sam Whitfield\" 94x18"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 2,
+   "14": 14,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "telehealth",
+  "vp": "768",
+  "file": "staff-telehealth-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 15,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.rounded-xl.bg-brand.px-4.py-2 \"Open room\" 107x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 43,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "billing",
+  "vp": "768",
+  "file": "staff-billing-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 4,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "reports",
+  "vp": "768",
+  "file": "staff-reports-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 16,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "settings",
+  "vp": "768",
+  "file": "staff-settings-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"cmxk8eq800002l6086h206rvj\"",
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"b499ab36-74d2-4f08-b4de-d0e7394c2707\"",
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"fe3c9194-d1d6-4d78-9653-c062a4bc37b8\"",
+   "td.max-w-[160px].truncate.px-2.py-2.5 \"cmxk8eq8k000el608gfbdhhcu\""
+  ],
+  "smallTargets": 4,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Sign out\" 81x36",
+   "select.h-10.rounded-lg.border.border-line \"All patient visit prescription lab_resul\" 127x40"
+  ],
+  "smallText": {
+   "12": 110,
+   "14": 216,
+   "15": 2
+  },
+  "tables": [
+   {
+    "width": 674,
+    "scroll": true,
+    "wider": false
+   },
+   {
+    "width": 350,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "schedule-selected",
+  "vp": "768",
+  "file": "staff-schedule-selected-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [
+   "span.truncate.text-[14px].text-[#2d3b39] \"8:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"9:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"10:00 AM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"11:30 AM · in-person\"",
+   "span.truncate.text-[16px].font-semibold.text-ink \"Arjun Whitcombe\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"12:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"1:00 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"2:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"3:30 PM · in-person\"",
+   "span.truncate.text-[14px].text-[#2d3b39] \"4:00 PM · in-person\""
+  ],
+  "smallTargets": 9,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Previous week\" 42x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Mon, Dec 7\" 97x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Tue, Dec 8\" 94x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Wed, Dec 9\" 100x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Thu, Dec 10\" 100x36",
+   "button.h-9.rounded-lg.px-3.text-sm \"Fri, Dec 11\" 87x36",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Next week\" 42x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 1,
+   "14": 48,
+   "15": 18
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "record-reason",
+  "vp": "768",
+  "file": "staff-record-reason-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 10,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.mb-6.inline-flex.items-center.gap-2 \"Back to today\" 137x26",
+   "button.rounded-lg.p-1.text-muted.hover:bg-canvas \"Close\" 28x28",
+   "input.accent-brand 13x13"
+  ],
+  "smallText": {
+   "12": 1,
+   "14": 4,
+   "15": 2
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "record",
+  "vp": "768",
+  "file": "staff-record-768.png",
+  "vw": 869,
+  "scrollWidth": 869,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 4,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.mb-6.inline-flex.items-center.gap-2 \"Back to today\" 137x26",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Write visit note\" 129x36"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 4,
+   "14": 9,
+   "15": 1
+  },
+  "tables": []
+ },
+ {
+  "app": "staff",
+  "page": "new-appointment",
+  "vp": "768",
+  "file": "staff-new-appointment-768.png",
+  "vw": 966,
+  "scrollWidth": 966,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 24,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.inline-flex.items-center.gap-1.5.text-[17px] \"Open schedule\" 146x26",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Check in\" 67x36",
+   "button.rounded-lg.p-1.text-muted.hover:bg-canvas \"Close\" 28x28",
+   "button.rounded-lg.px-4.py-2.text-sm \"In person\" 95x36",
+   "button.rounded-lg.px-4.py-2.text-sm \"Video visit\" 103x36",
+   "button.h-10.rounded-lg.border.text-sm \"8:30 AM\" 118x40",
+   "button.h-10.rounded-lg.border.text-sm \"9:00 AM\" 118x40",
+   "button.h-10.rounded-lg.border.text-sm \"9:30 AM\" 118x40",
+   "button.h-10.rounded-lg.border.text-sm \"10:30 AM\" 118x40",
+   "button.h-10.rounded-lg.border.text-sm \"11:30 AM\" 118x40"
+  ],
+  "smallText": {
+   "12": 1,
+   "13": 13,
+   "14": 30,
+   "15": 53
+  },
+  "tables": [
+   {
+    "width": 580,
+    "scroll": false,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "app": "staff",
+  "page": "video-room",
+  "vp": "768",
+  "file": "staff-video-room-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 4,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:absolute.focus:left-4 \"Skip to content\" 1x1",
+   "button.rounded-lg.p-2.text-white/85.hover:bg-white/10 \"Sign out\" 32x32",
+   "a.mb-6.inline-flex.items-center.gap-2 \"Back to telehealth\" 173x26",
+   "button.inline-flex.items-center.justify-center.gap-2 \"Send note\" 40x44"
+  ],
+  "smallText": {
+   "12": 2,
+   "14": 7,
+   "15": 3
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "login",
+  "vp": "768",
+  "file": "patient-login-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Sign in\" 216x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Create account\" 216x40"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 1,
+   "14": 2,
+   "15": 5
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "home",
+  "vp": "768",
+  "file": "patient-home-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Metformin 500 mg Morning · due 8:00 AM\" 482x41",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Metformin 500 mg Evening · due 7:00 PM\" 482x41"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "13": 1,
+   "15": 5
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "visits",
+  "vp": "768",
+  "file": "patient-visits-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 0,
+  "smallExamples": [],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "15": 7,
+   "15.84": 2
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "records",
+  "vp": "768",
+  "file": "patient-records-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 3,
+  "smallExamples": [
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Visit notes\" 171x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Labs\" 171x40",
+   "div.css-g5y9jx.r-1loqt21.r-1otgn73 \"Medicines\" 171x40"
+  ],
+  "smallText": {
+   "11": 1,
+   "12": 4,
+   "15": 11
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "messages",
+  "vp": "768",
+  "file": "patient-messages-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 0,
+  "smallExamples": [],
+  "smallText": {
+   "11": 1,
+   "12": 7,
+   "13": 2,
+   "15": 4
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "book",
+  "vp": "768",
+  "file": "patient-book-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 1,
+  "smallExamples": [
+   "button.css-g5y9jx.r-1loqt21.r-1otgn73 \"\" 24x26"
+  ],
+  "smallText": {
+   "11": 1,
+   "13": 10,
+   "14": 4,
+   "15": 14
+  },
+  "tables": []
+ },
+ {
+  "app": "patient",
+  "page": "video",
+  "vp": "768",
+  "file": "patient-video-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1, shrink-to-fit=no",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 1,
+  "smallExamples": [
+   "button.css-g5y9jx.r-1loqt21.r-1otgn73 \" Home\" 101x41"
+  ],
+  "smallText": {
+   "11": 1,
+   "13": 1,
+   "14": 1,
+   "15": 4
+  },
+  "tables": []
+ },
+ {
+  "app": "site",
+  "page": "home",
+  "vp": "768",
+  "file": "site-home-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 12,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:fixed.focus:left-4 \"Skip to content\" 1x1",
+   "a.flex.items-center.gap-2.text-xl \"Wellmora\" 129x32",
+   "a.hover:text-teal \"Services\" 56x18",
+   "a.hover:text-teal \"Doctors\" 52x18",
+   "a.hover:text-teal \"How video visits work\" 142x18",
+   "a.hover:text-teal \"FAQ\" 26x18",
+   "a.rounded-xl.bg-teal.px-4.py-2.5 \"Book a visit\" 109x40",
+   "button.rounded-full.border.px-4.py-2 \"All\" 51x38",
+   "button.rounded-full.border.px-4.py-2 \"Cardiology\" 107x38",
+   "button.rounded-full.border.px-4.py-2 \"Dermatology\" 121x38",
+   "button.rounded-full.border.px-4.py-2 \"Internal medicine\" 152x38",
+   "button.rounded-full.border.px-4.py-2 \"Pediatrics\" 102x38"
+  ],
+  "smallText": {
+   "12": 7,
+   "14": 41
+  },
+  "tables": []
+ },
+ {
+  "app": "site",
+  "page": "404",
+  "vp": "768",
+  "file": "site-404-768.png",
+  "vw": 768,
+  "scrollWidth": 768,
+  "hScroll": false,
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "overflow": [],
+  "clipped": [],
+  "smallTargets": 2,
+  "smallExamples": [
+   "a.sr-only.focus:not-sr-only.focus:fixed.focus:left-4 \"Skip to content\" 1x1",
+   "a.font-semibold.text-teal.underline \"Back to Wellmora\" 135x21"
+  ],
+  "smallText": {
+   "14": 1
+  },
+  "tables": []
+ }
+]
