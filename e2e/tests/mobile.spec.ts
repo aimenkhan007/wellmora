@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { PATIENT_APP, STAFF, apiCall, apiLogin, patientLogin, staffLogin } from './helpers';
 
@@ -276,5 +277,56 @@ test.describe('website on phones', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await expect(button).toBeHidden();
     await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Services' })).toBeVisible();
+  });
+});
+
+async function axe(page: Page, label: string) {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  const summary = violations.flatMap((v) => v.nodes.map((n) => `${label}: ${v.id} (${v.impact}): ${n.target.join(' ')}`));
+  expect(summary, summary.join('\n')).toEqual([]);
+}
+
+test.describe('axe checks at phone width', () => {
+  test.use({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test('staff app, with the drawer and the schedule sheet open', async ({ page }) => {
+    await staffLogin(page, 'admin@wellmora.demo');
+    for (const path of ['/', '/schedule', '/patients', '/labs', '/settings']) {
+      await page.goto(`${STAFF}${path}`);
+      await settle(page);
+      await axe(page, path);
+    }
+    await page.getByTestId('menu-button').click();
+    await expect(page.getByTestId('nav-drawer')).toBeVisible();
+    await axe(page, 'drawer open');
+    await page.keyboard.press('Escape');
+    await page.goto(`${STAFF}/schedule`);
+    const block = page.locator('button[aria-pressed]').filter({ hasText: /AM|PM/ }).filter({ visible: true }).first();
+    if (await block.isVisible().catch(() => false)) {
+      await block.click();
+      await expect(page.getByTestId('appointment-sheet')).toBeVisible();
+      await axe(page, 'schedule sheet open');
+    }
+  });
+
+  test('patient app', async ({ page }) => {
+    await patientLogin(page, 'maya@wellmora.demo');
+    await expect(page.getByText('Medications today')).toBeVisible();
+    await axe(page, 'patient home');
+    for (const path of ['/visits', '/records', '/book']) {
+      await page.goto(`${PATIENT_APP}${path}`);
+      await settle(page);
+      await axe(page, `patient ${path}`);
+    }
+  });
+
+  test('website, with the menu open', async ({ page }) => {
+    test.skip(!(await fetch(SITE).then((r) => r.ok).catch(() => false)), 'website not running');
+    await page.goto(SITE);
+    await settle(page);
+    await axe(page, 'site');
+    await page.getByTestId('menu-button').click();
+    await expect(page.getByTestId('mobile-menu')).toBeVisible();
+    await axe(page, 'site menu open');
   });
 });
