@@ -83,7 +83,7 @@ pnpm test:e2e                              # Playwright; needs the API, staff ap
 
 Last run:
 
-- **44 unit and API tests** (38 API tests in 5 files against a real PostgreSQL, 6 shared tests): roles and
+- **47 unit and API tests** (39 API tests in 5 files against a real PostgreSQL, 8 shared tests): roles and
   access, audit events including denied requests, login rate limit, refresh token rotation, double-booking
   including a concurrent race, slots, dashboard, jobs, demo reset, and a two-client WebSocket handshake.
 - **8 Playwright end-to-end tests**: front desk books an appointment; a double booking is rejected when two
